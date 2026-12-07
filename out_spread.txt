@@ -1,0 +1,21 @@
+seed 3: TWO-CUT 1.242e-09  CONTROL(lr 8) 3.033e-06  CONTROL(own best, lr 8) 3.033e-06  walls 0 refusals 0 books shut
+seed 4: TWO-CUT 2.051e-08  CONTROL(lr 8) 1.517e-05  CONTROL(own best, lr 8) 1.517e-05  walls 0 refusals 0 books shut
+seed 5: TWO-CUT 5.407e-09  CONTROL(lr 8) 8.684e-07  CONTROL(own best, lr 8) 8.684e-07  walls 0 refusals 0 books shut
+seed 6: TWO-CUT 9.780e-08  CONTROL(lr 8) 1.486e-05  CONTROL(own best, lr 8) 1.486e-05  walls 0 refusals 0 books shut
+seed 7: TWO-CUT 1.278e-08  CONTROL(lr 8) 1.901e-06  CONTROL(own best, lr 8) 1.901e-06  walls 0 refusals 0 books shut
+seed 8: TWO-CUT 8.950e-09  CONTROL(lr 8) 9.809e-06  CONTROL(own best, lr 8) 9.809e-06  walls 0 refusals 0 books shut
+seed 9: TWO-CUT 1.764e-06  CONTROL(lr 8) 4.922e-04  CONTROL(own best, lr 8) 4.922e-04  walls 0 refusals 0 books shut
+seed 10: TWO-CUT 5.255e-08  CONTROL(lr 8) 4.686e-06  CONTROL(own best, lr 8) 4.686e-06  walls 0 refusals 0 books shut
+seed 11: TWO-CUT 1.013e-06  CONTROL(lr 8) 2.074e-04  CONTROL(own best, lr 8) 2.074e-04  walls 0 refusals 0 books shut
+seed 12: TWO-CUT 3.516e-05  CONTROL(lr 8) 4.484e-04  CONTROL(own best, lr 8) 4.484e-04  walls 0 refusals 0 books shut
+seed 13: TWO-CUT 9.460e-08  CONTROL(lr 8) 1.249e-04  CONTROL(own best, lr 8) 1.249e-04  walls 0 refusals 0 books shut
+seed 14: TWO-CUT 1.062e-07  CONTROL(lr 8) 3.351e-05  CONTROL(own best, lr 8) 3.351e-05  walls 0 refusals 0 books shut
+seed 15: TWO-CUT 8.023e-09  CONTROL(lr 8) 1.375e-05  CONTROL(own best, lr 8) 1.375e-05  walls 0 refusals 0 books shut
+seed 16: TWO-CUT 1.264e-06  CONTROL(lr 8) 5.332e-04  CONTROL(own best, lr 8) 5.332e-04  walls 0 refusals 0 books shut
+seed 17: TWO-CUT 1.103e-07  CONTROL(lr 8) 2.929e-05  CONTROL(own best, lr 8) 2.929e-05  walls 0 refusals 0 books shut
+seed 18: TWO-CUT 1.075e-08  CONTROL(lr 8) 3.181e-05  CONTROL(own best, lr 8) 3.181e-05  walls 0 refusals 0 books shut
+seed 19: TWO-CUT 5.786e-07  CONTROL(lr 8) 9.401e-05  CONTROL(own best, lr 8) 9.401e-05  walls 0 refusals 0 books shut
+seed 20: TWO-CUT 7.136e-09  CONTROL(lr 8) 9.311e-06  CONTROL(own best, lr 8) 9.311e-06  walls 0 refusals 0 books shut
+seed 21: TWO-CUT 3.596e-09  CONTROL(lr 8) 1.462e-06  CONTROL(own best, lr 8) 1.462e-06  walls 0 refusals 0 books shut
+seed 22: TWO-CUT 1.293e-06  CONTROL(lr 8) 1.130e-04  CONTROL(own best, lr 8) 1.130e-04  walls 0 refusals 0 books shut
+T6 TWO-CUT worse than CONTROL(lr 8) on 0 of 20; worse than CONTROL(own best) on 0 of 20; CONTROL(lr 8) failed on 0

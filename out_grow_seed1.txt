@@ -1,0 +1,1 @@
+G1 seed 1: GROW held-out 5.973e-03 with 0 places (grown at steps []); FIXED-4 3.930e-01; NONE (0 places, never grows) 5.973e-03; start 5.333e+00; refusals 0/0; walls 1/0

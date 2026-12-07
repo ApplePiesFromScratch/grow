@@ -1,0 +1,100 @@
+# Kill lines, written before any run
+
+The network: places (nodes) joined by conductances. Inputs and two bias places are clamped at potentials; the free
+places settle where the books close (Kirchhoff: at every free place, what flows in equals what flows out). The output
+is the reading at one free place. The task: match a teacher network of the same shape on inputs it was not trained on.
+
+**T1 (expected FORCED).** Carry the nudge as a reading anchored at 0, β = (0; 1): the output is pulled toward its
+target through a conductance β. Solve once, over readings. Each edge's learning signal is half the rate slot of its own
+drop mixed with itself, Δv·Δv. Kill: on 200 random networks, any edge whose signal differs, by any amount, from the
+textbook gradient of ½(output − target)² against that conductance (computed separately, by the adjoint system, in
+plain fractions).
+
+**T1p.** Drop one strip of mix ((a;b)(c;d) = (ac; ad) instead of (ac; ad + bc)). Kill if T1 still holds.
+
+**T2.** A free place with no conductance to anything: the solve must refuse with a named θ at its pivot. Kill if any
+number comes out.
+
+**T3.** The step is an anchored ratio read from the error itself: move along the signal until the linear reading of
+the error says zero, α = L / Σ g². It refuses (θ) when the signal is still. Kill if it divides by a still signal, or if
+the books of conductance (start + moves = now, in whole grains) open.
+
+**T4 (EMPIRICAL, sealed read).** Teacher and student share a shape (9 places, 26 conductances); 12 training inputs, 40
+held-out. The student starts with every conductance equal (no random start). Conductances are whole numbers of grains
+(1/1024), rounded after each step. 40 steps each.
+- TWO-CUT: the T1 signal, the T3 step. No constant is tuned.
+- CONTROL: the same signal computed the textbook way, in floats, with a fixed learning rate chosen from a grid on
+  seed 1 (the best held-out error there).
+Both refuse to take a conductance below 0 (it stops at the wall, counted). Seed 1 shapes; seed 2 is read once.
+Kill: on seed 2, TWO-CUT's held-out error after 40 steps is larger than CONTROL's.
+
+**T5 (EMPIRICAL).** The same on seed 2 with a random student start. Reported, no kill line: it reads what the equal
+start costs or buys.
+
+## Additions before the sealed read (seed 1 only)
+
+1. The control's best rate on seed 1 was the largest in the grid (1/4), so the grid did not find the control's best.
+   The grid now runs from 16 down to 1/8192 (powers of 2), and a rate that leaves the bounds or floats a place counts
+   as failed.
+2. T1 says the two learners' signals are the same number. So T4 does not compare two-cut against backprop as signals.
+   It compares a step read from the error (the anchored ratio) against a fixed rate chosen on seed 1. The README must
+   say so.
+
+## After the sealed read
+
+**T6 (EMPIRICAL, written before running).** Seeds 3 to 22, equal start, the control's rate as chosen on seed 1 (8),
+and also the control's best rate per seed chosen on that seed's own held-out set (a control given an advantage
+TWO-CUT doesn't get). Kill: TWO-CUT's held-out error is larger than the seed-1-tuned control's on more than 5 of the 20
+seeds.
+
+## Stage 2: valves and growth (written before any of this code ran)
+
+A valve is an edge that conducts from p to q only when v_p ≥ v_q, and is a wall otherwise (the physical form of a
+ReLU). The settled state is where the books close with every valve consistent: an open valve has a drop ≥ 0, a shut
+valve a drop ≤ 0. Settling flips inconsistent valves and solves again; if it doesn't come to rest in 60 solves, THETA
+("no settled state"), named.
+
+**V1 (expected FORCED).** With the valves held as the free cut settles them, the two-cut signal equals the adjoint
+gradient (valves held) on every edge, on 200 random valve networks. A valve sitting exactly at a drop of 0 is counted
+and reported. Kill: any difference. Plant: drop a strip of mix.
+
+**V2.** Every settled state is consistent (no open valve with a negative drop, no shut valve with a positive drop) and
+the books close at every free place. Plant: settle with one valve forced open against its drop.
+
+**G1 (EMPIRICAL, sealed read on seeds 2-21).** Teacher: 2 inputs, 2 bias places, 4 hidden places, every edge a valve
+in the direction of increasing index (p < q conducts p → q), conductances 1..16. Student GROW starts with 0 hidden
+places. Each step is a two-cut step (anchored ratio). The stability boundary: when two steps in a row each lower the
+training error by less than 1/16 of itself, the student adds one hidden place, born with 1 grain on each of its edges,
+up to 6 places. Student FIXED-4 has the teacher's shape from the start (equal conductances). 80 steps each. Held-out
+error on 40 inputs.
+Kill: GROW's held-out error is larger than FIXED-4's on more than 10 of the 20 seeds.
+
+**Amendment 3, before any learning run.** The sealed valve design has no outlet: valves conduct only toward later
+places, and the output has none, so at rest no current flows and every open valve sits at a drop of exactly 0 (3155
+of 3155 open valves on 200 networks; the V1 plant changed nothing). Fix: the edges from b0 (potential 0) to each free
+place are plain two-way conductances (the outlet, always open). Every other edge stays a valve. V1, V2 and G1
+otherwise unchanged. Added guard: V1 must also report that most open valves carry a drop that is not 0.
+
+## Stage 3: born from the conflict, carrying history (written before this code ran)
+
+G1 found newborn places inert: born identical, with no history, they settle at one potential and get one signal.
+
+**G2.** On a stall, find the conflict: the valve whose per-input signals disagree most, measured as
+(sum of its positive signals) × (sum of its negative signals' sizes), largest wins (ties: first in order). Split it:
+p → q with conductance g becomes p → h → q with 2g on each half (in series, the same conductance g), so at birth the
+network computes the same function on every input (checked: kill if any training or held-out output changes at a
+split). h also gets edges to every other earlier place and to o, born at 0 (walls) except the split halves.
+A place may be born only from a valve with conflict > 0; with none, no growth (the stall is recorded).
+Same task, seeds, steps, stall rule and FIXED-4 as G1.
+Kill: GROW2's held-out error is larger than FIXED-4's on more than 10 of the 20 seeds (2-21).
+Also reported, no kill line: GROW2 against G1's GROW, and against NONE.
+
+Prior art: function-preserving growth (Net2Net, Chen, Goodfellow and Shlens, 2016); growing networks where the error
+stalls (cascade-correlation, Fahlman and Lebiere, 1990).
+
+**Amendment 4, before G2's code ran.** As sealed, a split valve that is shut on an input leaves h with no open path
+(p → h and h → q both shut), so h floats and the solve refuses (θ): the function would not be kept at birth on exactly
+the inputs that make the valve conflicted. Fix: the second half is born as two opposing valves, h → q and q → h, each
+2g (together a two-way conductance 2g), so h always settles at q's potential when p → h is shut and no current flows,
+as before the split. Learning may later make either direction a wall. New places are placed in the order just before
+q (between the hidden places around it). The kill line is unchanged.

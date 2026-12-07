@@ -1,0 +1,5 @@
+S1 G1 GROW worse than FIXED-4 on 9 of 20; kept 0 places on 15 of 20
+S2 geometric mean held-out over seeds 2-21: NONE 4.968e-04, GROW 4.952e-04, GROW2 6.060e-04, FIXED-4 4.239e-04
+S3 NONE (0 places) worse than FIXED-4 (teacher's shape) on 10 of 20
+S4 G2 GROW2 worse than FIXED-4 on 10 of 20; against G1's GROW: better 1, worse 3, same 16; function kept at every birth on 20 of 20
+S5 T6 control's held-out error over TWO-CUT's, seeds 3-22: smallest 13, geometric mean 352, largest 2959

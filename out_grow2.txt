@@ -1,0 +1,20 @@
+G2 seed 2: GROW2 held-out 3.071e-07 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 3: GROW2 held-out 4.979e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 4: GROW2 held-out 3.597e-03 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 5: GROW2 held-out 1.553e-03 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 1; refusals 0; walls 0
+G2 seed 6: GROW2 held-out 1.024e-02 with 4 places (split at [(18, 'b1>o'), (20, 'h0>o'), (34, 'b1>h1'), (56, 'h1/2>o')]); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 293
+G2 seed 7: GROW2 held-out 4.339e-03 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 8: GROW2 held-out 6.044e-04 with 1 places (split at [(38, 'b1>o')]); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 5
+G2 seed 9: GROW2 held-out 7.318e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 10: GROW2 held-out 6.315e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 11: GROW2 held-out 9.864e-02 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 4
+G2 seed 12: GROW2 held-out 5.757e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 13: GROW2 held-out 2.055e-03 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 14: GROW2 held-out 1.813e-03 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 15: GROW2 held-out 8.825e-05 with 1 places (split at [(48, 'b1>o')]); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 8
+G2 seed 16: GROW2 held-out 7.110e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 17: GROW2 held-out 3.697e-05 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 18: GROW2 held-out 5.589e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 19: GROW2 held-out 2.973e-04 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 20: GROW2 held-out 8.152e-05 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 0
+G2 seed 21: GROW2 held-out 6.324e-04 with 1 places (split at [(45, 'b1>o')]); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 13

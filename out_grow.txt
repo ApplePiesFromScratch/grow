@@ -1,0 +1,20 @@
+G1 seed 2: GROW held-out 3.071e-07 with 0 places (grown at steps []); FIXED-4 5.902e-04; NONE (0 places, never grows) 3.071e-07; start 5.401e-02; refusals 0/0; walls 0/0
+G1 seed 3: GROW held-out 4.979e-04 with 0 places (grown at steps []); FIXED-4 5.351e-04; NONE (0 places, never grows) 4.979e-04; start 1.700e-01; refusals 0/0; walls 0/0
+G1 seed 4: GROW held-out 3.597e-03 with 0 places (grown at steps []); FIXED-4 5.934e-04; NONE (0 places, never grows) 3.597e-03; start 3.646e-01; refusals 0/0; walls 0/0
+G1 seed 5: GROW held-out 1.553e-03 with 1 places (grown at steps [51]); FIXED-4 3.133e-04; NONE (0 places, never grows) 1.553e-03; start 6.747e+00; refusals 0/0; walls 0/0
+G1 seed 6: GROW held-out 8.938e-05 with 6 places (grown at steps [18, 20, 44, 75, 77, 79]); FIXED-4 3.438e-04; NONE (0 places, never grows) 8.938e-05; start 1.351e+00; refusals 0/0; walls 0/0
+G1 seed 7: GROW held-out 4.339e-03 with 0 places (grown at steps []); FIXED-4 2.553e-04; NONE (0 places, never grows) 4.339e-03; start 6.067e-02; refusals 0/0; walls 0/0
+G1 seed 8: GROW held-out 1.787e-03 with 3 places (grown at steps [38, 46, 48]); FIXED-4 3.457e-04; NONE (0 places, never grows) 8.084e-04; start 6.238e-01; refusals 0/0; walls 12/0
+G1 seed 9: GROW held-out 7.318e-04 with 0 places (grown at steps []); FIXED-4 4.600e-03; NONE (0 places, never grows) 7.318e-04; start 1.156e+00; refusals 0/0; walls 0/0
+G1 seed 10: GROW held-out 6.315e-04 with 0 places (grown at steps []); FIXED-4 2.962e-03; NONE (0 places, never grows) 6.315e-04; start 4.949e-02; refusals 0/0; walls 0/0
+G1 seed 11: GROW held-out 9.864e-02 with 0 places (grown at steps []); FIXED-4 1.024e-03; NONE (0 places, never grows) 9.864e-02; start 1.261e+00; refusals 0/0; walls 4/16
+G1 seed 12: GROW held-out 5.757e-04 with 0 places (grown at steps []); FIXED-4 5.383e-04; NONE (0 places, never grows) 5.757e-04; start 1.782e-02; refusals 0/0; walls 0/0
+G1 seed 13: GROW held-out 2.055e-03 with 0 places (grown at steps []); FIXED-4 7.891e-05; NONE (0 places, never grows) 2.055e-03; start 6.384e+00; refusals 0/0; walls 0/1
+G1 seed 14: GROW held-out 1.813e-03 with 0 places (grown at steps []); FIXED-4 7.814e-03; NONE (0 places, never grows) 1.813e-03; start 1.049e-01; refusals 0/0; walls 0/0
+G1 seed 15: GROW held-out 6.265e-05 with 2 places (grown at steps [48, 50]); FIXED-4 9.457e-05; NONE (0 places, never grows) 1.476e-04; start 2.349e-02; refusals 0/0; walls 2/0
+G1 seed 16: GROW held-out 7.110e-04 with 0 places (grown at steps []); FIXED-4 8.607e-04; NONE (0 places, never grows) 7.110e-04; start 2.669e-02; refusals 0/0; walls 0/0
+G1 seed 17: GROW held-out 3.697e-05 with 0 places (grown at steps []); FIXED-4 2.341e-04; NONE (0 places, never grows) 3.697e-05; start 3.461e-01; refusals 0/0; walls 0/0
+G1 seed 18: GROW held-out 5.589e-04 with 0 places (grown at steps []); FIXED-4 2.314e-04; NONE (0 places, never grows) 5.589e-04; start 5.258e-02; refusals 0/0; walls 0/0
+G1 seed 19: GROW held-out 2.973e-04 with 0 places (grown at steps []); FIXED-4 6.554e-06; NONE (0 places, never grows) 2.973e-04; start 1.529e-01; refusals 0/0; walls 0/0
+G1 seed 20: GROW held-out 8.152e-05 with 0 places (grown at steps []); FIXED-4 1.581e-04; NONE (0 places, never grows) 8.152e-05; start 2.648e-01; refusals 0/0; walls 0/0
+G1 seed 21: GROW held-out 6.086e-04 with 1 places (grown at steps [45]); FIXED-4 9.306e-04; NONE (0 places, never grows) 6.086e-04; start 1.841e+00; refusals 0/0; walls 0/0

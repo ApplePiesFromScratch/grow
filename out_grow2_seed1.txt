@@ -1,0 +1,1 @@
+G2 seed 1: GROW2 held-out 5.973e-03 with 0 places (split at []); function kept at every birth: True; stalls with no conflict 0; refusals 0; walls 1

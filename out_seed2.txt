@@ -1,0 +1,5 @@
+seed 2 equal start TWO-CUT: held-out 0.000000, train 0.000000, walls 0, refusals 0, books shut
+seed 2 equal start CONTROL: held-out 0.000006, train 0.000002, walls 0, books shut
+seed 2 random start TWO-CUT: held-out 0.000000, train 0.000000, walls 0, refusals 0, books shut
+seed 2 random start CONTROL: held-out 0.000041, train 0.000010, walls 0, books shut
+seed 2 start error: held-out 0.182634

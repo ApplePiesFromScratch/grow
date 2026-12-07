@@ -1,0 +1,24 @@
+tune seed 1: lr 16: held-out error 0.001136
+tune seed 1: lr 8: held-out error 0.000099
+tune seed 1: lr 4: held-out error 0.001600
+tune seed 1: lr 2: held-out error 0.009605
+tune seed 1: lr 1: held-out error 0.036511
+tune seed 1: lr 1/2: held-out error 0.090783
+tune seed 1: lr 1/4: held-out error 0.137212
+tune seed 1: lr 1/8: held-out error 0.165590
+tune seed 1: lr 1/16: held-out error 0.198218
+tune seed 1: lr 1/32: held-out error 0.230366
+tune seed 1: lr 1/64: held-out error 0.253522
+tune seed 1: lr 1/128: held-out error 0.268674
+tune seed 1: lr 1/256: held-out error 0.276814
+tune seed 1: lr 1/512: held-out error 0.280577
+tune seed 1: lr 1/1024: held-out error 0.282249
+tune seed 1: lr 1/2048: held-out error 0.284292
+tune seed 1: lr 1/4096: held-out error 0.284292
+tune seed 1: lr 1/8192: held-out error 0.284292
+chosen lr 8
+seed 1 equal start TWO-CUT: held-out 0.000001, train 0.000001, walls 0, refusals 0, books shut
+seed 1 equal start CONTROL: held-out 0.000099, train 0.000047, walls 0, books shut
+seed 1 random start TWO-CUT: held-out 0.000001, train 0.000000, walls 61, refusals 0, books shut
+seed 1 random start CONTROL: held-out 0.003922, train 0.001843, walls 69, books shut
+seed 1 start error: held-out 0.284292
