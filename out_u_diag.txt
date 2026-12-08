@@ -1,0 +1,2 @@
+X1 seed 1 FLAT, steps 11-30: prequential error 0.5568; the same batch after its step 0.4301; mean move per conductance 1.934 (conductances start at 8)
+X1 noise floor 1/3 = 0.3333: after its step the batch sits above the floor (0.4301); the step aims at 0, which noise puts out of reach, so every step jumps

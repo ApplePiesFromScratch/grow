@@ -1,0 +1,9 @@
+K6 CAL stable worse than FLAT on 0 of 20: holds
+K7 CAL stable worse than LOADED on 0 of 20: holds
+K8 CAL switch worse than LOADED on 2 of 20: holds
+M5b FLAT: mean over seeds 22-41, stable 0.5719, switch 0.6266, late 0.5754
+M5b LOADED: mean over seeds 22-41, stable 0.5378, switch 0.5796, late 0.5731
+M5b VENT-DIFFUSE: mean over seeds 22-41, stable 0.5451, switch 0.5577, late 0.5699
+M5b VENT-LOCAL: mean over seeds 22-41, stable 0.5446, switch 0.5848, late 0.5485
+M5b CAL: mean over seeds 22-41, stable 0.4037, switch 0.4771, late 0.4319
+M5b CAL held back on 97 of 1600 batches

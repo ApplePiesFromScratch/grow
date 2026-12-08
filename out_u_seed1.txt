@@ -1,0 +1,1 @@
+U seed 1: FLAT stable 0.5568 switch 0.6213 late 0.5611; LOADED stable 0.4893 switch 0.5370 late 0.5677; VENT-DIFFUSE stable 0.4887 switch 0.5365 late 0.5514; VENT-LOCAL stable 0.6525 switch 0.6426 late 0.5263; FLAT at step 31 0.7725; vented local 9166.138 diffuse 7845.805; frozen L/VL 22/20; books shut

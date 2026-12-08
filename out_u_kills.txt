@@ -1,0 +1,9 @@
+K1 LOADED stable worse than FLAT on 6 of 20: holds
+K2 LOADED switch better than FLAT on 14 of 20: FIRES
+K3 VENT-LOCAL switch not below LOADED on 8 of 20: holds
+K4 VENT-LOCAL switch worse than VENT-DIFFUSE on 12 of 20: FIRES
+K5 VENT-LOCAL stable worse than FLAT on 5 of 20: holds
+M FLAT: mean over seeds, stable 0.5839, switch 0.5872, late 0.5518
+M LOADED: mean over seeds, stable 0.5388, switch 0.5526, late 0.5745
+M VENT-DIFFUSE: mean over seeds, stable 0.5491, switch 0.5674, late 0.5145
+M VENT-LOCAL: mean over seeds, stable 0.5280, switch 0.5559, late 0.5300

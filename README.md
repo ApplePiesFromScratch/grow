@@ -12,6 +12,7 @@ python3 check.py          # every claim, each with a planted fault that must fai
 python3 learn.py 2        # T4: the sealed read
 python3 spread.py         # T6: twenty fresh seeds (about 4 minutes)
 python3 grow.py 2 3 4     # G1, per seed;   python3 -c "import grow; grow.main2([2,3,4])"  for G2
+python3 unwind.py 22 23   # stage 5: the switched stream, per seed (about 9 seconds each)
 ```
 
 Python 3 only. Every kill line was written and hashed into `ledger/` before its code ran (`KILL_LINES.md`, with each
@@ -135,6 +136,57 @@ D4 isolated stages (an ideal buffer between each), ratio 4096: held-out 6.480e-0
   conductance-steps moved nothing. This is the pattern's own prediction: when complexity builds without venting,
   reconfiguration cascades.
 
+### Stage 5: winding, insulation and unwinding (EMPIRICAL, sealed)
+
+A teacher winds a learner by committing it early, and the commitment protects itself. Stage 4's share is exactly that
+mechanism: loaded history and drag both sit in the denominator, so the more a conductance has moved, and the more its
+evidence conflicts, the less it moves. Stage 5 tests it on a stream: teacher A for 30 steps, then teacher B, with
+noise of −1, 0 or +1 on every target. The learner predicts each batch before training on it, so its own conclusion is
+checked every step against data it hasn't seen.
+
+```
+K1 LOADED stable worse than FLAT on 6 of 20: holds
+K2 LOADED switch better than FLAT on 14 of 20: FIRES
+K5 VENT-LOCAL stable worse than FLAT on 5 of 20: holds
+X1 seed 1 FLAT, steps 11-30: prequential error 0.5568; the same batch after its step 0.4301; mean move per conductance 1.934 (conductances start at 8)
+```
+
+- **Loaded history buys noise resistance (K1)**, but the predicted cost, slower adaptation after the switch, did not
+  appear: K2 fired.
+- **Releasing contradicted commitments locally gave no clear gain over releasing them evenly** (K3 held, K4 fired, both
+  within the spread between seeds).
+- **Asked why K2 fired, instead of defending the design:** the anchored step aims every batch at 0 error, and noise puts
+  0 out of reach. After its step a batch still sits at 0.43, above the floor of ⅓, so every step jumps. The step
+  assumed a reachable perfect fit: an ought, the same one as treating truth as attainable.
+
+**Stage 5b: anchor on the learner's own record.** CAL aims each step at its best prequential error so far (its own
+checked prediction) instead of at 0, and doesn't move when a batch is already that good. No constant. Read on fresh
+seeds:
+
+```
+K6 CAL stable worse than FLAT on 0 of 20: holds
+K7 CAL stable worse than LOADED on 0 of 20: holds
+K8 CAL switch worse than LOADED on 2 of 20: holds
+M5b LOADED: mean over seeds 22-41, stable 0.5378, switch 0.5796, late 0.5731
+M5b CAL: mean over seeds 22-41, stable 0.4037, switch 0.4771, late 0.4319
+```
+
+Against a floor of ⅓, CAL removes about two thirds of LOADED's error above the floor. It holds still on 6% of batches
+(97 of 1,600) and moves hard when a batch is worse than its own best. Neither history shares nor venting did this. What
+did it was moving the anchor from an imposed ideal to the learner's own checked record. Caveat: the best record can
+only fall, so if the noise grew, the record would be too low, an insulated anchor. Venting the record is next.
+
+### The same mechanics, in the build itself
+
+The builder fails the way the learner does, and the same checks catch it.
+
+| What happened | The learner's version | What caught it |
+|---|---|---|
+| Three instruments read nothing at first: valves with no outlet, a random teacher inside the shallow family, a median the coupled network couldn't hold | a learner whose signal is still | an instrument check sealed before each read |
+| A diagnostic printed its conclusion before the number, and the number contradicted it | the 0-anchor: a target assumed, not read | reading the output against the line |
+| A scorer matched "CAL stable" inside "VENT-LOCAL stable" and reported one learner's numbers as another's | a reading taken at the wrong cut | two learners agreeing to four decimals: implausible on two cuts |
+| The central stage-5 prediction failed (K2) | a commitment meeting contradicting evidence | asking why it fired, instead of tuning until it held |
+
 ## Next
 
 - **Isolate as a part.** A buffer place that reads a potential and draws nothing back, so stages compose. The first
@@ -168,6 +220,7 @@ D4 isolated stages (an ideal buffer between each), ratio 4096: held-out 6.480e-0
 | `learn.py`, `spread.py` | T3 to T6 |
 | `valves.py`, `grow.py` | valves, V1 and V2, G1 and G2 |
 | `grow4.py` | stage 4: valves both ways, the step share, local growth, the median teacher |
+| `unwind.py`, `kills5.py`, `kills5b.py` | stage 5: the switched stream, the five learners, the kill lines |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |
 | `KILL_LINES.md`, `ledger/` | every kill line and amendment, sealed before its read |

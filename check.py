@@ -147,12 +147,38 @@ def isolation(buffered=True):
     e = sum((f(x) - t) ** 2 for x, t in test) / (2 * len(test))
     return e < Fr(1, 10 ** 5), f"buffered median at ratio 4096: held-out {float(e):.3e}"
 
+def u_books(tamper=False):
+    import unwind
+    b = unwind.stream(1)[:12]
+    ls = {k: unwind.Learner(k) for k in ("VENT-LOCAL", "VENT-DIFFUSE")}
+    for batch in b:
+        for l in ls.values():
+            l.step(batch, unwind.predict_error(l.G, batch))
+    if tamper:
+        ls["VENT-LOCAL"].vented[0] += 1
+    ok = all(l.books_shut() for l in ls.values())
+    vented = float(sum(sum(l.vented) for l in ls.values()))
+    return ok and vented > 0, f"moved = loaded + vented on every conductance, 12 batches, {vented:.1f} vented"
+
+def cal_holds(plant=False):
+    import unwind
+    batch = unwind.stream(1)[0]
+    l = unwind.Learner("CAL")
+    l.step(batch, unwind.predict_error(l.G, batch))
+    before = list(l.G)
+    if plant:
+        l.best = 0
+    l.step(batch, unwind.predict_error(l.G, batch))
+    return l.G == before and l.held == 1, f"the same batch again, already at its best: held {l.held}, nothing moved"
+
 def quoted():
     """Every result line the README quotes is in an output file."""
     outs = "".join(open(f).read() for f in ("out_seed1.txt", "out_seed2.txt", "out_spread.txt", "out_grow.txt",
                                              "out_grow2.txt", "out_summary.txt", "out_seed2_full.txt",
-                                             "out_b_diag_seed1.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] ).*$", open("README.md").read(), re.M)
+                                             "out_b_diag_seed1.txt", "out_u_kills.txt", "out_u5b_kills.txt",
+                                             "out_u_diag.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9] |M5b |X[0-9] ).*$",
+                       open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")
 
@@ -174,6 +200,8 @@ CHECKS = [
     ("G2 a place born by a split keeps the function exactly", birth, lambda: birth(1)),
     ("V1b valves both ways: two-cut signal = textbook gradient, exactly", v1_both, lambda: v1_both(20, 1)),
     ("D4 isolated stages compute the median", isolation, lambda: isolation(False)),
+    ("U1 the books of loaded history shut (moved = loaded + vented)", u_books, lambda: u_books(True)),
+    ("U2 CAL holds still when a batch is already as good as its best", cal_holds, lambda: cal_holds(True)),
     ("Q every quoted result line is in an output file", quoted, quoted_plant),
 ]
 

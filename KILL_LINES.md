@@ -142,3 +142,53 @@ reports the structural finding instead of a sealed read.
 is read on walls too, since an open valve with no conductance still has a drop. A place born from a wall has nothing
 to settle against, so every input floated and every later step refused (seed 1, from step 19). A place may now be born
 only from a live conductance (more than 0 grains); a wall carries no history to inherit.
+
+## Stage 5: winding, insulation and unwinding (written before this code ran)
+
+Stage 4's share c/(c + L + D) moves a conductance less the more loaded it is (L) and the more its demands conflict
+(D). That is insulation: a committed learner resists change, and contradiction makes it move less. Stage 5 tests
+insulation and two ways of releasing it.
+
+**The stream.** The stage-1 network (3 inputs, 3 hidden places, 26 conductances, linear). 80 steps. Teacher A for
+steps 1–30, teacher B (other conductances, same shape) for steps 31–80. Each step brings a fresh batch of 12 inputs,
+whose targets are the teacher's output plus noise of −1, 0 or +1 (whole, exact). The learner first predicts the batch
+(its prequential error, ½(output − target)² averaged: its own conclusion checked against data it has not trained on),
+then trains one step on it. Every learner starts with every conductance at 8, in grains of 1/1024, walls at 0.
+
+**Learners.**
+- FLAT: the anchored step along the full signal; no history.
+- LOADED: stage 4's share c/(c + L + D), anchored again.
+- VENT-DIFFUSE: LOADED, plus: when the prequential error rises on two batches in a row (two cuts), every conductance
+  gives back the same amount of loaded history, the mean over conductances of min(L, c).
+- VENT-LOCAL: LOADED, plus a signed history H (the sum of its signed moves). A conductance whose current demand opposes
+  the direction of its history on two batches in a row (two cuts: one could be noise) gives back min(L, c) of its loaded
+  history, and |H| shrinks by the same amount. Only the contradicted commitments are released.
+The books: the total distance moved = L now + everything vented, for every conductance.
+
+**Instrument check, seed 1, before any sealed read.** The switch must show: FLAT's prequential error at step 31 is
+above its mean over steps 11–30. The noise must show: FLAT's mean over steps 11–30 is above ⅓ (the noise floor:
+½ × the mean of n² = ½ × ⅔). Both are reported; if either fails, the stream is redesigned before any sealed read.
+
+**Sealed read, seeds 2–21.** Stable error: mean prequential error over steps 11–30. Switch error: over steps 31–50.
+- K1, insulation buys noise resistance. Kill if LOADED's stable error is worse than FLAT's on more than 10 of 20.
+- K2, insulation costs adaptation. Kill if LOADED's switch error is better than FLAT's on more than 10 of 20.
+- K3, local unwinding releases it. Kill if VENT-LOCAL's switch error is not below LOADED's on more than 10 of 20.
+- K4, local beats diffuse. Kill if VENT-LOCAL's switch error is worse than VENT-DIFFUSE's on more than 10 of 20.
+- K5, unwinding keeps the stability. Kill if VENT-LOCAL's stable error is worse than FLAT's on more than 10 of 20.
+
+## Stage 5b: anchor on the learner's own record (written after the stage-5 read, before this code ran)
+
+The stage-5 read: K2 fired, so insulation did not cost adaptation. Asked why: the anchored step aims every batch at 0
+error, which noise puts out of reach (after its step a batch sits at 0.43, above the floor of ⅓, with each
+conductance moving about 1.9 per step against a start of 8). The step itself assumed a reachable 0: an ought.
+
+**CAL.** The anchored step along the full signal, aimed at the learner's own record instead of 0:
+α = (Loss − 12 · P*) / Σ g², where P* is the smallest prequential error it has had on any earlier batch (its best
+checked prediction; on the first batch there is none, and it aims at 0). When Loss ≤ 12 · P* the batch is already as
+good as its best: no step (counted). No history shares, no constant.
+
+**Sealed read, fresh seeds 22–41** (seeds 2–21 are spent), same stream as stage 5:
+- K6. Kill if CAL's stable error is worse than FLAT's on more than 10 of 20.
+- K7. Kill if CAL's stable error is worse than LOADED's on more than 10 of 20.
+- K8. Kill if CAL's switch error is worse than LOADED's on more than 10 of 20.
+Seed 1 is run first, as shaping, and reported.
