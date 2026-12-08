@@ -171,13 +171,32 @@ def cal_holds(plant=False):
     l.step(batch, unwind.predict_error(l.G, batch))
     return l.G == before and l.held == 1, f"the same batch again, already at its best: held {l.held}, nothing moved"
 
+def linear_gap(plant=False):
+    """In the rooster world the network is linear, so the run-chase threat gap is one constant in every situation."""
+    import rooster
+    _, real, _ = rooster.world(1)
+    if plant:   # a world with a valve would make the gap depend on the situation; here: perturb one situation's reading
+        gaps = {rooster.out(real, (x0, x1), rooster.RUN) - rooster.out(real, (x0, x1), rooster.CHASE) + (x0 == 3)
+                for x0 in range(0, 11, 3) for x1 in range(0, 11, 5)}
+    else:
+        gaps = {rooster.out(real, (x0, x1), rooster.RUN) - rooster.out(real, (x0, x1), rooster.CHASE)
+                for x0 in range(0, 11, 3) for x1 in range(0, 11, 5)}
+    return len(gaps) == 1, f"{len(gaps)} distinct run-chase gap(s) over 12 situations"
+
+def hand_first(plant=False):
+    import rooster
+    G = [8 * rooster.GRAIN] * rooster.E
+    kind = "GREEDY" if plant else "HAND"
+    acts = {rooster.choose(kind, G, (x, 10 - x), None, {rooster.RUN: True, rooster.CHASE: True}, 0) for x in range(11)}
+    return acts == {rooster.CHASE}, f"step 1 actions: {sorted('chase' if a == rooster.CHASE else 'run' for a in acts)}"
+
 def quoted():
     """Every result line the README quotes is in an output file."""
     outs = "".join(open(f).read() for f in ("out_seed1.txt", "out_seed2.txt", "out_spread.txt", "out_grow.txt",
                                              "out_grow2.txt", "out_summary.txt", "out_seed2_full.txt",
                                              "out_b_diag_seed1.txt", "out_u_kills.txt", "out_u5b_kills.txt",
-                                             "out_u_diag.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9] |M5b |X[0-9] ).*$",
+                                             "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] ).*$",
                        open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")
@@ -202,6 +221,8 @@ CHECKS = [
     ("D4 isolated stages compute the median", isolation, lambda: isolation(False)),
     ("U1 the books of loaded history shut (moved = loaded + vented)", u_books, lambda: u_books(True)),
     ("U2 CAL holds still when a batch is already as good as its best", cal_holds, lambda: cal_holds(True)),
+    ("R1 the rooster world's action gap is one constant (linear)", linear_gap, lambda: linear_gap(True)),
+    ("R2 HAND's first step is all chase (the hand held)", hand_first, lambda: hand_first(True)),
     ("Q every quoted result line is in an output file", quoted, quoted_plant),
 ]
 

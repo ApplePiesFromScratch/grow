@@ -1,0 +1,1 @@
+R seed 1: GREEDY counterfactual 0.2782 lived 4.6050 chases 228/720; RIGOR counterfactual 0.2060 lived 4.5167 chases 277/720; HAND counterfactual 0.1546 lived 4.6050 chases 228/720; frame says chase worse on 40/40; truth says chase safer on 40/40

@@ -1,0 +1,7 @@
+K9 GREEDY counterfactual not above RIGOR's on 8 of 20: holds
+K10 RIGOR lived threat not below GREEDY's on 8 of 20: holds
+K11 HAND counterfactual not below GREEDY's on 18 of 20: FIRES
+M6 GREEDY: mean over seeds 42-61, counterfactual 0.9093, lived threat 3.7519, chases 508.2 of 720
+M6 RIGOR: mean over seeds 42-61, counterfactual 0.7722, lived threat 3.4291, chases 576.4 of 720
+M6 HAND: mean over seeds 42-61, counterfactual 1.4244, lived threat 3.6223, chases 531.0 of 720
+M6 frame says chase worse on all 40 in 20 of 20 seeds; truth says chase safer on all 40 in 20 of 20

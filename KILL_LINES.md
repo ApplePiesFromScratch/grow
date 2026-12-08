@@ -192,3 +192,39 @@ good as its best: no step (counted). No history shares, no constant.
 - K7. Kill if CAL's stable error is worse than LOADED's on more than 10 of 20.
 - K8. Kill if CAL's switch error is worse than LOADED's on more than 10 of 20.
 Seed 1 is run first, as shaping, and reported.
+
+## Stage 6: the rooster (written before this code ran)
+
+Every learner so far was passive: its data arrived whatever it did. Here its action produces part of its data.
+
+**The world.** Each situation is two inputs x0, x1 (0..10) and an action, encoded one-hot as two more inputs: run =
+(10, 0), chase = (0, 10). The threat that comes back is a teacher network's output (4 inputs, 3 hidden places,
+conductances 1..16) plus noise of −1, 0 or +1. The real teacher has run's conductances to every place scaled ×8 and
+chase's ×1: running brings the charge.
+
+**The wound frame.** Before any real step, the learner (the same shape, every conductance 8) takes 20 CAL steps on a
+false teacher with the scaling reversed (chase ×8, run ×1), seeing both actions: "chasing brings the charge".
+
+**Each real step.** 12 situations. For each, the learner predicts the threat for both actions and picks one; it sees
+only the threat of the action it took. Then one CAL step on the 12 it saw. 60 steps.
+
+**Learners.**
+- GREEDY: takes the action it predicts is less threatening.
+- RIGOR: takes that action unless it can't tell them apart by its own checked record: if half the squared gap between
+  the two predictions is no more than its best prequential error P*, it takes the other one. An action it has never
+  checked in the real world is taken once. No constant.
+- HAND: GREEDY, but for the first real step every action is chase (the hand held), then alone.
+
+**Measures.** Counterfactual error: on 40 held-out situations, ½ (prediction − noiseless threat)² for both actions,
+averaged, after step 60. Lived threat: mean threat over all 720 situations.
+
+**Instrument check, seed 1.** The trap must show: after the wound frame GREEDY predicts chase as more threatening on
+most of the 40 held-out situations, and over 60 steps GREEDY chooses chase on fewer than half its situations. If not,
+the world is redesigned before any sealed read.
+
+**Sealed read, seeds 42–61.**
+- K9. Kill if GREEDY's counterfactual error is not above RIGOR's on more than 10 of 20.
+- K10. Kill if RIGOR's lived threat is not below GREEDY's on more than 10 of 20.
+- K11. Kill if HAND's counterfactual error is not below GREEDY's on more than 10 of 20.
+Prior art: exploration against exploitation (bandits); intervention against observation (Pearl's do); performative
+prediction (Perdomo and others, 2020).

@@ -13,6 +13,7 @@ python3 learn.py 2        # T4: the sealed read
 python3 spread.py         # T6: twenty fresh seeds (about 4 minutes)
 python3 grow.py 2 3 4     # G1, per seed;   python3 -c "import grow; grow.main2([2,3,4])"  for G2
 python3 unwind.py 22 23   # stage 5: the switched stream, per seed (about 9 seconds each)
+python3 rooster.py 42 43  # stage 6: the rooster, per seed (about 7 seconds each)
 ```
 
 Python 3 only. Every kill line was written and hashed into `ledger/` before its code ran (`KILL_LINES.md`, with each
@@ -176,6 +177,44 @@ Against a floor of ⅓, CAL removes about two thirds of LOADED's error above the
 did it was moving the anchor from an imposed ideal to the learner's own checked record. Caveat: the best record can
 only fall, so if the noise grew, the record would be too low, an insulated anchor. Venting the record is next.
 
+### Stage 6: the rooster (EMPIRICAL, sealed)
+
+A child runs, and the rooster chases. The chase isn't a property of the rooster or the child; it's a reading of the
+coupling, and the running is part of what produces it. Every earlier learner was passive: its data arrived whatever it
+did. Here the action produces the data.
+
+The learner predicts the threat of running and of chasing, picks one, and sees only what its choice brought. Running
+really brings the charge (its conductances ×8), but the learner starts wound into the opposite frame: 20 steps on a
+false teacher where chasing brought the charge. There are three learners:
+- GREEDY always takes the action it predicts is safer.
+- RIGOR takes it unless the two predictions sit closer together than its own checked record can separate, in which
+  case it tests the other one.
+- HAND is GREEDY with one held-hand demonstration, a first step spent all chasing.
+
+```
+K9 GREEDY counterfactual not above RIGOR's on 8 of 20: holds
+K10 RIGOR lived threat not below GREEDY's on 8 of 20: holds
+K11 HAND counterfactual not below GREEDY's on 18 of 20: FIRES
+X6 GREEDY: mean over seeds 42-61, error predicting RUN 1.7152, predicting CHASE 0.1034
+X6 RIGOR: mean over seeds 42-61, error predicting RUN 1.4039, predicting CHASE 0.1406
+X6 HAND: mean over seeds 42-61, error predicting RUN 2.6880, predicting CHASE 0.1607
+```
+
+- **Testing at the edge of its own record helped.** RIGOR had the best model and the least threat lived, on 12 of 20
+  seeds each.
+- **The frame mostly broke on its own.** On average GREEDY chased in 508 of 720 situations: the real threat of running
+  eventually exceeded what the frame expected from chasing. The seed-1 instrument check passed on a seed where the trap
+  held strongly, so the check read one strong case, not the spread.
+- **One demonstration reset the action and left the abandoned action unchecked.** After its held step, HAND mostly
+  chases. Its model of running then drifts through the shared conductances while it fits the chase data, and nothing
+  checks it: its error predicting running is half again GREEDY's, and its whole model is worse on 18 of 20 seeds.
+  Resetting the board changes what is done. Unless the old move keeps being tested, the new frame insulates in its
+  turn: the believer who changes sides and keeps the same certainty.
+
+In this world the network is linear, so the threat gap between the two actions is the same constant in every
+situation, and each choice is made for a whole batch at once. A world where the gap depends on the situation needs
+the isolated stages of stage 4.
+
 ### The same mechanics, in the build itself
 
 The builder fails the way the learner does, and the same checks catch it.
@@ -186,6 +225,8 @@ The builder fails the way the learner does, and the same checks catch it.
 | A diagnostic printed its conclusion before the number, and the number contradicted it | the 0-anchor: a target assumed, not read | reading the output against the line |
 | A scorer matched "CAL stable" inside "VENT-LOCAL stable" and reported one learner's numbers as another's | a reading taken at the wrong cut | two learners agreeing to four decimals: implausible on two cuts |
 | The central stage-5 prediction failed (K2) | a commitment meeting contradicting evidence | asking why it fired, instead of tuning until it held |
+| Two learners shared an exact total, and it was real: in a linear world the action's effect is one constant | agreement that looks like a bug and isn't | tracing the 24 situations where they differed |
+| An instrument check passed on one strong-trap seed while the trap broke on most seeds | a conclusion drawn from one cut | the sealed spread over 20 seeds |
 
 ## Next
 
@@ -221,6 +262,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `valves.py`, `grow.py` | valves, V1 and V2, G1 and G2 |
 | `grow4.py` | stage 4: valves both ways, the step share, local growth, the median teacher |
 | `unwind.py`, `kills5.py`, `kills5b.py` | stage 5: the switched stream, the five learners, the kill lines |
+| `rooster.py` | stage 6: actions that produce data, the wound frame, GREEDY, RIGOR, HAND |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |
 | `KILL_LINES.md`, `ledger/` | every kill line and amendment, sealed before its read |
