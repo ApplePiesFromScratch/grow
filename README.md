@@ -97,12 +97,50 @@ What this shows:
 
 Neither growth kill line was met, each by one seed or less. These are reported as no gain, not as wins.
 
+### Stage 4: no learning constant, and what depth needs (diagnostic, seed 1; no sealed read)
+
+A fixed rate is a constant, and a constant can't shift under constraint: at a grain of 1/1024, every fixed rate of
+1/2048 or smaller moved nothing at all. Stage 4 removes the remaining constants. Each conductance moves by the useful
+pattern's share, c/(c + L + D):
+- c is the move the context asks of it now;
+- L is its loaded history, the distance it has already moved;
+- D is drag, the per-input demands that cancel.
+
+A place is born where drag exceeds what the context and history support (D > c + L), from a live conductance only, and
+it inherits that conductance's history. The nearest prior art is per-parameter adaptive rates (AdaGrad, Adam).
+
+Stages 1–3 also carried a structural ought: every valve conducted only toward later places. Stage 4 lets valves run
+both ways. Two teachers in turn failed the sealed instrument check (the teacher's own shape had to beat the shallow
+network on seed 1), so there is no sealed read. Stage 4 reports a structural finding instead:
+
+```
+D1 seed 1, 0 hidden, 300 anchored steps: train 1.425e-01, held-out 3.571e-01
+D1 seed 1, 4 hidden, 300 anchored steps: train 1.561e-01, held-out 3.789e-01
+D2 hand-built 4-place network, ratio 4096: held-out 9.878e-01
+D4 isolated stages (an ideal buffer between each), ratio 16: held-out 3.483e-02
+D4 isolated stages (an ideal buffer between each), ratio 256: held-out 1.639e-04
+D4 isolated stages (an ideal buffer between each), ratio 4096: held-out 6.480e-07
+```
+
+- **Random teachers lie inside the shallow family.** A passive network keeps each place between the potentials around
+  it, so every output is a smooth, monotone blend of its sources. Trained 300 steps, the shallow network explained all
+  but about 0.03% of a random teacher's spread.
+- **Depth needs isolation.** The median of x0, x1 and a level m has a plateau no shallow network can hold. Built by hand
+  from min and max parts, a coupled network stays near 0.99 whatever the sharpness: each place pushes current back
+  into the places feeding it, so a stage's output is never isolated from the next stage. The same parts with a buffer
+  between stages compute the median, closer as the ratio sharpens. Isolate is the first move of the rate calculus.
+  This passive family has no isolate, which is why depth bought nothing in stages 1–4.
+- **Growth with no venting cascades.** On the median task, LEARNER-M's drag never cleared, and it grew 7 places (held-out
+  0.448, against 0.285 for GROW2). As loaded history built up, shares shrank below a grain: 689 of 3,693
+  conductance-steps moved nothing. This is the pattern's own prediction: when complexity builds without venting,
+  reconfiguration cascades.
+
 ## Next
 
-- **A task that needs depth.** On this teacher the shallow network suffices, so growth has nothing to do. The next
-  teacher has to be one a network with no hidden places provably cannot match.
-- **Forgetting as narrative reduction.** Conductance vented back to a shared budget under constraint, so the loaded
-  history is kept as a reduction, not in full.
+- **Isolate as a part.** A buffer place that reads a potential and draws nothing back, so stages compose. The first
+  move of the calculus, built into the network.
+- **Venting.** Loaded history given back to a shared budget under constraint (forgetting as narrative reduction), so
+  shares don't freeze and growth doesn't cascade.
 - **Whole numbers on a chip.** The two-cut step needs one solve per input, which suits an ESP32 with the grain as its
   alphabet.
 
@@ -129,6 +167,7 @@ Neither growth kill line was met, each by one seed or less. These are reported a
 | `net.py` | readings, θ, the settle, the two-cut signal, the adjoint gradient |
 | `learn.py`, `spread.py` | T3 to T6 |
 | `valves.py`, `grow.py` | valves, V1 and V2, G1 and G2 |
+| `grow4.py` | stage 4: valves both ways, the step share, local growth, the median teacher |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |
 | `KILL_LINES.md`, `ledger/` | every kill line and amendment, sealed before its read |

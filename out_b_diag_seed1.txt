@@ -1,0 +1,21 @@
+D0 seed 1: m = 3, held-out spread of targets 2.175e+00
+D1 seed 1, 0 hidden, 300 anchored steps: train 1.425e-01, held-out 3.571e-01
+D1 seed 1, 4 hidden, 300 anchored steps: train 1.561e-01, held-out 3.789e-01
+D2 hand-built 4-place network, ratio 16: held-out 1.084e+00
+D2 hand-built 4-place network, ratio 256: held-out 9.930e-01
+D2 hand-built 4-place network, ratio 4096: held-out 9.878e-01
+D4 isolated stages (an ideal buffer between each), ratio 16: held-out 3.483e-02
+D4 isolated stages (an ideal buffer between each), ratio 256: held-out 1.639e-04
+D4 isolated stages (an ideal buffer between each), ratio 4096: held-out 6.480e-07
+D5 step 1: places 0, birth 0, refused False, live conductances 7 of 7, training inputs floated so far 0
+D5 step 2: places 1, birth 1, refused False, live conductances 9 of 14, training inputs floated so far 0
+D5 step 3: places 1, birth 0, refused False, live conductances 11 of 14, training inputs floated so far 0
+D5 step 4: places 1, birth 0, refused False, live conductances 11 of 14, training inputs floated so far 0
+D5 step 5: places 1, birth 0, refused False, live conductances 11 of 14, training inputs floated so far 0
+D5 step 6: places 1, birth 0, refused False, live conductances 11 of 14, training inputs floated so far 0
+D5 step 10: places 1, birth 0, refused False, live conductances 13 of 14, training inputs floated so far 0
+D5 step 19: places 2, birth 0, refused True, live conductances 11 of 23, training inputs floated so far 12
+D5 step 20: places 2, birth 0, refused True, live conductances 11 of 23, training inputs floated so far 24
+D5 step 21: places 2, birth 0, refused True, live conductances 11 of 23, training inputs floated so far 36
+D3 seed 1 LEARNER-M (shaping, not sealed): held-out 4.482e-01, refuses 0 of 40; 7 places, 7 births; step refusals 0; training inputs floated 0; conductance-steps frozen by the grain 689 of 3693
+D3 seed 1 GROW2 (shaping, not sealed): held-out 2.848e-01, refuses 0 of 40; 1 places

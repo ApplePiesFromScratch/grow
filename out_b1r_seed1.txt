@@ -1,0 +1,1 @@
+B1 seed 1: NONE held-out 2.691e-01; FIXED-4 3.711e-01; NONE over FIXED-4 0.73; inputs with no settled teacher state skipped 0

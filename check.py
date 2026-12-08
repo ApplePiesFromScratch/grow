@@ -111,11 +111,48 @@ def birth(half=2):
     diff = sum(a != b for a, b in zip(before, after))
     return diff == 0, f"split {e[0]}>{e[1]}: {diff} of {len(before)} outputs changed at birth"
 
+def v1_both(k=100, strips=2):
+    import grow4
+    net.STRIPS = strips
+    try:
+        bad = n = 0
+        for s in range(k):
+            rng = random.Random(s)
+            G = {e: rng.randint(0, 16) for e in grow4.edges_both(valves.places(2, 4))}
+            x, t = [rng.randint(0, 10) for _ in range(2)], rng.randint(0, 10)
+            try:
+                o1, a, _ = valves.two_cut(G, x, t)
+                o2, b = valves.adjoint(G, x, t)
+            except net.Theta:
+                continue
+            n += 1
+            bad += (o1 != o2) + sum(a[e] != b[e] for e in G)
+        return bad == 0 and n > k // 2, f"{bad} edges differ over {n} networks with valves both ways"
+    finally:
+        net.STRIPS = 2
+
+def isolation(buffered=True):
+    """The median from min and max parts: with an ideal buffer between stages it is close at ratio 4096; coupled, not."""
+    import grow4
+    m, _, test, _ = grow4.task(1)
+    def stage(edges, x):
+        return valves.settle({e: Fr(g) for e, g in edges.items()}, x)[0]["o"]
+    R = 4096
+    vmin = lambda a, b: stage({("o", "i0"): R, ("o", "i1"): R, ("b1", "o"): 1}, [a, b])
+    vmax = lambda a, b: stage({("i0", "o"): R, ("i1", "o"): R, ("b0", "o"): 1}, [a, b])
+    if buffered:
+        f = lambda x: vmax(vmin(x[0], x[1]), vmin(vmax(x[0], x[1]), m))
+    else:   # planted: the first stage replaced by a plain blend (the average), so the plateau is lost
+        f = lambda x: vmax((x[0] + x[1]) / 2, m)
+    e = sum((f(x) - t) ** 2 for x, t in test) / (2 * len(test))
+    return e < Fr(1, 10 ** 5), f"buffered median at ratio 4096: held-out {float(e):.3e}"
+
 def quoted():
     """Every result line the README quotes is in an output file."""
     outs = "".join(open(f).read() for f in ("out_seed1.txt", "out_seed2.txt", "out_spread.txt", "out_grow.txt",
-                                             "out_grow2.txt", "out_summary.txt", "out_seed2_full.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] ).*$", open("README.md").read(), re.M)
+                                             "out_grow2.txt", "out_summary.txt", "out_seed2_full.txt",
+                                             "out_b_diag_seed1.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] ).*$", open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")
 
@@ -135,6 +172,8 @@ CHECKS = [
     ("V1 through valves: two-cut signal = textbook gradient, exactly", v1, v1_plant),
     ("V2 every settled state is consistent and its books close", v2, v2_plant),
     ("G2 a place born by a split keeps the function exactly", birth, lambda: birth(1)),
+    ("V1b valves both ways: two-cut signal = textbook gradient, exactly", v1_both, lambda: v1_both(20, 1)),
+    ("D4 isolated stages compute the median", isolation, lambda: isolation(False)),
     ("Q every quoted result line is in an output file", quoted, quoted_plant),
 ]
 

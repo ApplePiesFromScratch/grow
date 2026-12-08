@@ -98,3 +98,47 @@ the inputs that make the valve conflicted. Fix: the second half is born as two o
 2g (together a two-way conductance 2g), so h always settles at q's potential when p → h is shut and no current flows,
 as before the split. Learning may later make either direction a wall. New places are placed in the order just before
 q (between the hidden places around it). The kill line is unchanged.
+
+## Stage 4: no learning constant (written before this code ran)
+
+What stages 1–3 left as constants: the stall share (1/16), the global stall test, the cap on places. And one
+structural ought: every valve conducts only toward later places, so nothing pulls a place down except the 0 bias.
+Every network in that family is max-like, and depth can't add to it.
+
+**B1, valves both ways.** Each pair (p, q) with q free gets two valves, p → q and q → p, each with its own
+conductance (b0's edges stay two-way). Teacher: 2 inputs, 4 hidden places, both-way valves, conductances 0..16 (0 is a
+wall). Instrument check, on seed 1 before any comparison: NONE (0 hidden, both-way valves) and FIXED-4 (teacher's
+shape), 80 anchored steps each; the ratio of held-out errors is reported. The sealed read means something only if
+FIXED-4 beats NONE on seed 1; if not, that is recorded and the teacher redesigned before any sealed read.
+
+**M, the step share.** For each conductance at each step:
+- c = |α g| is the move the context asks for now (α the anchored ratio along the full signal);
+- L is its loaded history: the total distance it has moved so far;
+- D = α (Σ_k |s_k| − |Σ_k s_k|) is drag: per-input demands that cancel.
+It moves by the share c/(c + L + D) of its full move, and the step along that shaped direction is anchored again,
+α' = Loss / Σ g·(share·g), refusing (θ) when still. No constant.
+
+**M, growth.** After each step, at the conductance with the most drag: if D > c + L (drag exceeds what the context
+and the history support), split it as in G2 (function kept at birth). The halves inherit its L. At most one birth per
+step. A resource bound of 8 hidden places (compute, not a learning constant).
+
+**B2 (EMPIRICAL, sealed read, seeds 2–21, both-way teacher).** Learners, 80 steps each, held-out error on 40 inputs:
+- LEARNER-M: shares and local growth, starting from 0 hidden;
+- GROW2: the anchored step and G2's global stall rule, starting from 0 hidden;
+- FIXED-4: the anchored step, the teacher's shape, every conductance 8.
+Kill (a): LEARNER-M worse than GROW2 on more than 10 of 20. Kill (b): LEARNER-M worse than FIXED-4 on more than 10 of
+20. Also reported: how many conductance-steps moved 0 grains (the grain floor: a share too small to move anything).
+
+**Redesign 1 of the B teacher, after the failed instrument check, before any sealed read.** Trained 300 steps on
+seed 1, NONE reaches train error 1.6e-4 against a target spread of 0.61: random both-way teachers lie almost inside
+the shallow family (a passive network keeps each place between the potentials around it, so outputs are smooth
+monotone blends of their sources). New teacher: the rule target = median(x0, x1, m), with m drawn per seed from 2..8.
+Its plateau (output m whenever m lies between x0 and x1) can't be held exactly by any network with no hidden place:
+that would need both inputs walled off on both sides, which makes the output constant everywhere. Instrument check
+again on seed 1 (NONE against FIXED-4, 80 steps). If FIXED-4 still does not beat NONE, that is recorded, and stage 4
+reports the structural finding instead of a sealed read.
+
+**Fix found in seed-1 shaping (no sealed read affected).** LEARNER-M split a conductance at 0 grains (a wall): drag
+is read on walls too, since an open valve with no conductance still has a drop. A place born from a wall has nothing
+to settle against, so every input floated and every later step refused (seed 1, from step 19). A place may now be born
+only from a live conductance (more than 0 grains); a wall carries no history to inherit.
