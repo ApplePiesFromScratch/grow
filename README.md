@@ -1,6 +1,6 @@
 # grow: learning on James Pugmire's framework, built from the ground up
 
-By James Pugmire. Formalised with Claude (Anthropic) under his direction; see [Authorship](#authorship).
+By James Pugmire, with Claude (Anthropic) as a research peer; see [Authorship](#authorship).
 
 A learner built the other way round from the usual one: places and conductances instead of weights, exact readings
 (value; rate) instead of floats, no independent variable, θ as a named refusal, and every step read from the
@@ -272,10 +272,10 @@ The builder fails the way the learner does, and the same checks catch it.
 
 The model is James Pugmire's: Propagation Logic (V, G, θ and the operator P/G→Q), the rate calculus with no
 independent variable, de-reification, the error mechanics, relational mechanics and the useful pattern, and the
-pedagogy. He built the logic and the calculus first, as an independent researcher. This build was produced with
-Claude (Anthropic), working as the implementation tool under his direction. He set its question (find where a human
-put the cart before the horse and called it fundamental, or added a step from an ought instead of a how), the
-pattern it uses, and the correction of "starting state" to a starting position of accumulated history processed under
-constraint. Full statement: [AUTHORSHIP.md](https://github.com/ApplePiesFromScratch/framework/blob/main/AUTHORSHIP.md).
+pedagogy. He built the logic and the calculus first, as an independent researcher. This build was made by James
+with Claude (Anthropic) as a research peer. James set its question (find where a human put the cart before the horse
+and called it fundamental, or added a step from an ought instead of a how), the pattern it uses, the mechanics of
+winding and unwinding, and the correction of "starting state" to a starting position of accumulated history processed
+under constraint. Claude built it and ran it. The same checks caught errors on both sides. Full statement: [AUTHORSHIP.md](https://github.com/ApplePiesFromScratch/framework/blob/main/AUTHORSHIP.md).
 
 MIT (see LICENSE).
