@@ -16,7 +16,7 @@ python3 unwind.py 22 23   # stage 5: the switched stream, per seed (about 9 seco
 python3 rooster.py 42 43  # stage 6: the rooster, per seed (about 7 seconds each)
 ```
 
-Python 3 only. Every kill line was written and hashed into `ledger/` before its code ran (`KILL_LINES.md`, with each
+Python 3, and Lean 4.36 for `lean/` (elan installs it from `lean/lean-toolchain`). Every kill line was written and hashed into `ledger/` before its code ran (`KILL_LINES.md`, with each
 amendment logged before the read it governs).
 
 ## The network
@@ -215,6 +215,26 @@ In this world the network is linear, so the threat gap between the two actions i
 situation, and each choice is made for a whole batch at once. A world where the gap depends on the situation needs
 the isolated stages of stage 4.
 
+### In Lean: what grow can prove (FORCED)
+
+`lean/Grow.lean` uses Lean 4.36's core alone: no Mathlib, no `simp`, no `omega`. Every theorem depends on no axiom, and
+the gate (`tools/lean_gate.py`) catches a planted `sorry`.
+
+| Theorem | What it proves |
+|---|---|
+| `books_shut` | Under any sequence of moves and vents, a conductance's books stay shut: moved = loaded + vented. |
+| `insulated_blind`, `insulated_world_blind` | A record that keeps only the probes agreeing with its commitment shows zero disagreement in every world, so it reads the same in any two worlds. |
+| `honest_sees` | The honest record of the same probes tells the world [c] from the world [c + 1]. |
+| `both_outcomes_confirm` | A verdict that comes out "confirmed" on every piece of evidence is not checkable: no evidence makes it false. |
+| `insulated_not_checkable`, `honest_checkable` | "My record shows no disagreement" can't be falsified when read from the insulated record, and can be when read from the honest one. |
+| `gap_constant` | In a linear world, the threat gap between running and chasing is the same in every situation (stage 6's exact coincidence). |
+| `positional_perfect_on_sheet`, `positional_wrong_on_scramble`, `computing_right` | An answer remembered by position is perfect on its own sheet and wrong once the sheet is scrambled; computing the product is right on every ordering. Satisfying the sheet isn't doing the operation. |
+| `hold_no_move` | A step aimed at the learner's own record doesn't move when the batch is already that good. |
+
+```
+lean lean/Grow.lean       # 12 lines: "does not depend on any axioms"
+```
+
 ### The same mechanics, in the build itself
 
 The builder fails the way the learner does, and the same checks catch it.
@@ -263,6 +283,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `grow4.py` | stage 4: valves both ways, the step share, local growth, the median teacher |
 | `unwind.py`, `kills5.py`, `kills5b.py` | stage 5: the switched stream, the five learners, the kill lines |
 | `rooster.py` | stage 6: actions that produce data, the wound frame, GREEDY, RIGOR, HAND |
+| `lean/Grow.lean`, `tools/lean_gate.py` | the proofs, and the gate that requires every theorem to depend on no axiom |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |
 | `KILL_LINES.md`, `ledger/` | every kill line and amendment, sealed before its read |

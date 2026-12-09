@@ -228,3 +228,20 @@ the world is redesigned before any sealed read.
 - K11. Kill if HAND's counterfactual error is not below GREEDY's on more than 10 of 20.
 Prior art: exploration against exploitation (bandits); intervention against observation (Pearl's do); performative
 prediction (Perdomo and others, 2020).
+
+## Lean: what grow can prove (written before the file was written)
+
+`lean/Grow.lean`, Lean 4.36 core, no Mathlib, no `simp` or `omega`. Each theorem must print "does not depend on any
+axioms" under `#print axioms`. Kill: any theorem below fails to compile, or depends on any axiom.
+
+- **L1, the books.** A conductance's ledger (moved, loaded, vented) under any sequence of moves and vents, where a vent
+  takes at most what is loaded, keeps moved = loaded + vented.
+- **L2, self-insulation.** A record that keeps only the probes agreeing with its commitment shows zero disagreement in
+  every world, so it can't tell any two worlds apart; an honest record of the same probes can.
+- **L3, both outcomes confirm.** A verdict that returns "confirmed" on every piece of evidence is not checkable: no
+  evidence makes it false.
+- **L4, the rooster's gap.** For a linear threat over (x0, x1, run, chase), the gap between running and chasing is the
+  same in every situation.
+- **L5, the times tables.** On a two-question sheet, an answer remembered by position is right on the sheet as given and
+  wrong on its scramble; computing the product is right under every ordering.
+- **L6, the hold.** A step aimed at the learner's own record doesn't move when the batch is already that good.

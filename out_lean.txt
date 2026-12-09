@@ -1,0 +1,12 @@
+'Grow.books_shut' does not depend on any axioms
+'Grow.insulated_blind' does not depend on any axioms
+'Grow.insulated_world_blind' does not depend on any axioms
+'Grow.honest_sees' does not depend on any axioms
+'Grow.both_outcomes_confirm' does not depend on any axioms
+'Grow.insulated_not_checkable' does not depend on any axioms
+'Grow.honest_checkable' does not depend on any axioms
+'Grow.gap_constant' does not depend on any axioms
+'Grow.positional_perfect_on_sheet' does not depend on any axioms
+'Grow.positional_wrong_on_scramble' does not depend on any axioms
+'Grow.computing_right' does not depend on any axioms
+'Grow.hold_no_move' does not depend on any axioms
