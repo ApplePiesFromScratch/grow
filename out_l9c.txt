@@ -1,0 +1,7 @@
+C9c peaks at whole laps (342 and 684) above the half laps around them on 20 of 20 seeds: holds
+L9c t 171 (0.5 laps): median overlap above chance 0.063
+L9c t 342 (1.0 laps): median overlap above chance 0.138
+L9c t 513 (1.5 laps): median overlap above chance -0.002
+L9c t 684 (2.0 laps): median overlap above chance 0.108
+L9c t 855 (2.5 laps): median overlap above chance -0.015
+L9c t 1026 (3.0 laps): median overlap above chance 0.101

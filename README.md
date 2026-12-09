@@ -308,9 +308,21 @@ L5 median overlap: seeded 0.547; wiped 0.406
   version of this test read nothing, because its regrowth window lay beyond the horizon.
 - **Seeds regrow structure, inside the horizon.** After a quarter-lap pause, what survived steers the regrowth: overlap
   with the old network 0.547, against 0.406 from a glass wiped dark.
-- **Part of the memory is the forgetting's own rhythm.** The overlap falls, then rises again at one full lap (0.138
-  against 0.064 at half a lap). Whether a dot is lit depends on how long since the carry last passed, and after a lap the
-  carry is back at the same phase. A coincidence appears where the carry's cut meets itself.
+- **What persists longest is the shape of the forgetting.** The overlap falls, then rises again at every whole lap.
+  Whether a dot is lit depends on how long since the carry last passed, and after a lap the carry is back at the same
+  phase. Sealed and tested over three laps:
+
+```
+L9c t 342 (1.0 laps): median overlap above chance 0.138
+L9c t 513 (1.5 laps): median overlap above chance -0.002
+L9c t 684 (2.0 laps): median overlap above chance 0.108
+L9c t 855 (2.5 laps): median overlap above chance -0.015
+L9c t 1026 (3.0 laps): median overlap above chance 0.101
+```
+
+  At half laps the overlap is at chance: the old network's content is gone. At whole laps about 0.10 remains, and it is
+  the carry's own phase. A coincidence appears where the carry's cut meets itself, and what the glass keeps longest is
+  not what it learned but the rhythm of its own pruning.
 
 So LACE learns, in a sense with different constraints from stages 1–8: no target, a shared memory with no owner, a fixed
 forgetting window, and refusal as the shaping force. What it keeps is where headings have been able to keep going.

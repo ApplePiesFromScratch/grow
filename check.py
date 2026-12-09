@@ -222,7 +222,7 @@ def quoted():
                                              "out_b_diag_seed1.txt", "out_u_kills.txt", "out_u5b_kills.txt",
                                              "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt",
                                              "out_n7b_summary.txt", "out_s8.txt", "out_l1_summary.txt",
-                                             "out_l3_summary.txt", "out_l4.txt"))
+                                             "out_l3_summary.txt", "out_l4.txt", "out_l9c.txt"))
     lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b |S8 |C[0-9] |L[0-9] ).*$",
                        open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]

@@ -340,3 +340,8 @@ overlap J(t) after t latches.
 - C5, seeds inside the horizon. Pause k = 85, resume r = 85, against the wiped baseline (same headings, glass dark at
   the pause). Kill if J is not above the baseline's on more than 10 of 20 seeds.
 Reported: J(t) − chance at t = 0, 43, 85, 170, 342, 684, by median.
+
+**Stage 9c, testing the carry-phase explanation (written before this code ran).** If the recurrence at one lap is the
+forgetting carry's phase, the excess overlap J(t) − chance peaks at whole laps and dips between them. Read t = 171, 342,
+513, 684, 855, 1026 (half-lap steps). Kill if J(342) − chance is not above both J(171) and J(513) − chance, or J(684)
+not above J(513) and J(855), on more than 10 of 20 seeds (counted per seed: both conditions must hold).
