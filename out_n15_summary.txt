@@ -1,0 +1,4 @@
+K15 SELF final held-out accuracy below PLAIN's on 0 of 20: holds
+N15 PLAIN: mean final held-out accuracy 1.0000; lowest 1.0000; perfect on 20 of 20 seeds
+N15 VENT: mean final held-out accuracy 1.0000; lowest 1.0000; perfect on 20 of 20 seeds
+N15 SELF: mean final held-out accuracy 1.0000; lowest 1.0000; perfect on 20 of 20 seeds

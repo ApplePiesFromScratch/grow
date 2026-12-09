@@ -1,0 +1,11 @@
+N7 D 1 PLAIN: median unwound after 6 scramble rounds (predicted 3): DIFFERS; range 3-9
+N7 D 1 VENT: median unwound after 3 scramble rounds (predicted 1): DIFFERS; range 1-5
+N7 D 1 SELF: median unwound after 2 scramble rounds (predicted 1): DIFFERS; range 1-3
+N7 D 3 PLAIN: median unwound after 9 scramble rounds (predicted 5): DIFFERS; range 7-15
+N7 D 3 VENT: median unwound after 3 scramble rounds (predicted 2): DIFFERS; range 2-5
+N7 D 3 SELF: median unwound after 2 scramble rounds (predicted 1): DIFFERS; range 1-3
+N7 D 9 PLAIN: median unwound after 16 scramble rounds (predicted 11): DIFFERS; range 13-99
+N7 D 9 VENT: median unwound after 7 scramble rounds (predicted 4): DIFFERS; range 5-9
+N7 D 9 SELF: median unwound after 2 scramble rounds (predicted 1): DIFFERS; range 1-3
+N7 every child's books shut: True; PLAIN's drill sheet after the drill: ['12']/12
+N7 build check: KILL: a median differs

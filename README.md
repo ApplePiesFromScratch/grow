@@ -14,6 +14,7 @@ python3 spread.py         # T6: twenty fresh seeds (about 4 minutes)
 python3 grow.py 2 3 4     # G1, per seed;   python3 -c "import grow; grow.main2([2,3,4])"  for G2
 python3 unwind.py 22 23   # stage 5: the switched stream, per seed (about 9 seconds each)
 python3 rooster.py 42 43  # stage 6: the rooster, per seed (about 7 seconds each)
+python3 nursery.py derange 1 2 3   # stage 7: the nursery (seconds)
 ```
 
 Python 3, and Lean 4.36 for `lean/` (elan installs it from `lean/lean-toolchain`). Every kill line was written and hashed into `ledger/` before its code ran (`KILL_LINES.md`, with each
@@ -215,6 +216,42 @@ In this world the network is linear, so the threat gap between the two actions i
 situation, and each choice is made for a whole batch at once. A world where the gap depends on the situation needs
 the isolated stages of stage 4.
 
+### Stage 7: the nursery, a child built as a bias vector matrix (taught by Claude)
+
+The child is a matrix of commitments over the times-tables sheet. For a question (a, b) at position p, two commitments
+are active: "position p means answer A" (load 1) and "the pair (a, b) means answer A" (load 2). Each holds loaded history
+from use, and with equal support the lighter one reads louder: the useful pattern's simplest-first. So when the teacher
+drills one fixed sheet, the position shortcut forms, and the child gets the sheet perfect without multiplying, as a child
+does. Then the teacher scrambles.
+
+There are three children:
+- PLAIN weighs commitments by use alone.
+- VENT gives back history from a commitment whose answer was checked wrong.
+- SELF includes itself: a self-row keeps each commitment's checked record (held or snapped), and the child reads the
+  commitment that has held best. That is the matrix fed into itself.
+
+```
+N7b D 3 PLAIN: median 5 (bound 5): within; range 5-5
+N7b D 3 SELF: median 1 (bound 1, exactly): within; range 1-1
+N7b D 9 PLAIN: median 11 (bound 11): within; range 11-11
+N7b D 9 VENT: median 5 (bound 4): ABOVE; range 4-5
+N7b D 9 SELF: median 1 (bound 1, exactly): within; range 1-1
+```
+
+- **Use-weighted history insulates in proportion to the drill.** After D drill rounds, PLAIN needs D + 2 scramble
+  rounds to unwind. VENT needs about half that (2.5 of 5 at D = 3, 5 of 11 at D = 9); the arithmetic predicted a third.
+- **A self-row unwinds in one round, however long the drill.** It reads commitments by their checked record, not by
+  their use, so one contradiction is enough. A perfect record of use is not a record of checks.
+- **A partial scramble lets the shortcut survive locally.** With random scrambles, where a question sometimes lands
+  back at its home position and confirms the shortcut there, every child was slower than the arithmetic (SELF took 2
+  rounds, not 1). With scrambles that move every question, PLAIN and SELF match the arithmetic exactly. For a teacher,
+  a scramble has to move everything, or it confirms the shortcut where it didn't.
+- **Being right for a coincidental reason stops unwinding.** VENT still overshot by about one round: when a question
+  lands on the same position twice in a row, the child answers right by coincidence there, and the wrong commitment
+  stops being vented.
+- **One wrong teacher answer per round separated nothing** (all three perfect after 20 rounds). That test needed an
+  instrument check and didn't have one.
+
 ### In Lean: what grow can prove (FORCED)
 
 `lean/Grow.lean` uses Lean 4.36's core alone: no Mathlib, no `simp`, no `omega`. Every theorem depends on no axiom, and
@@ -247,6 +284,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | The central stage-5 prediction failed (K2) | a commitment meeting contradicting evidence | asking why it fired, instead of tuning until it held |
 | Two learners shared an exact total, and it was real: in a linear world the action's effect is one constant | agreement that looks like a bug and isn't | tracing the 24 situations where they differed |
 | An instrument check passed on one strong-trap seed while the trap broke on most seeds | a conclusion drawn from one cut | the sealed spread over 20 seeds |
+| Twice in stage 7, the teacher's predicted unwinding times missed by the same shape: arithmetic that ignored local coincidences | a model of the world without the world's coincidences | the sealed medians; the habit changed, not the model |
 
 ## Next
 
@@ -283,6 +321,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `grow4.py` | stage 4: valves both ways, the step share, local growth, the median teacher |
 | `unwind.py`, `kills5.py`, `kills5b.py` | stage 5: the switched stream, the five learners, the kill lines |
 | `rooster.py` | stage 6: actions that produce data, the wound frame, GREEDY, RIGOR, HAND |
+| `nursery.py` | stage 7: the child as a bias vector matrix (PLAIN, VENT, SELF), the drill and the scramble |
 | `lean/Grow.lean`, `tools/lean_gate.py` | the proofs, and the gate that requires every theorem to depend on no axiom |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |

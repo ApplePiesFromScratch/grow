@@ -245,3 +245,39 @@ axioms" under `#print axioms`. Kill: any theorem below fails to compile, or depe
 - **L5, the times tables.** On a two-question sheet, an answer remembered by position is right on the sheet as given and
   wrong on its scramble; computing the product is right under every ordering.
 - **L6, the hold.** A step aimed at the learner's own record doesn't move when the batch is already that good.
+
+## Stage 7: the nursery, a child built as a bias vector matrix (written before this code ran)
+
+**The child.** A matrix of commitments over the times-tables sheet. For a question (a, b) at position p, two
+commitments are active: "position p means answer A" (load 1) and "the pair (a, b) means answer A" (load 2). Each holds
+whole-number loaded history per answer (laid when an answer is revealed). With equal support, the lighter commitment
+reads louder (the useful pattern: the simplest pattern supported propagates fastest): score = history / load.
+- PLAIN: answers with the highest summed score; a tie is θ ("not yet"), never a guess.
+- VENT: PLAIN, plus: when a checked answer is wrong, each active commitment whose top answer was that wrong answer gives
+  back one unit of its history for it (the books: laid = held + vented).
+- SELF: the matrix includes itself. A self-row keeps each commitment's checked record (+1 when its top answer held, −1
+  when it snapped). It answers with the active commitment whose record is best (equal records: the lighter one).
+
+**The teacher (me).** A sheet of 12 questions (a, b in 2..12, all products different). Round 1: the fixed layout, the
+child answers (it knows nothing: θ), then sees the answers. Rounds 2..D+1: the same layout (the drill). Then 20 rounds,
+each a fresh scramble. Every round the child commits its answers before seeing the truth (local correction).
+After each scramble round it answers 5 fresh held-out layouts; it has unwound when all 60 are right.
+
+**Predicted from the arithmetic, before running (a check of the build).** After the drill, position's history for its
+old answer is D + 1, and the pair's for the truth is (D + 1 + s) / 2 after s scramble rounds.
+- PLAIN unwinds when (D + 1 + s) / 2 > D + 1: s = D + 2 (D = 1, 3, 9 → 3, 5, 11).
+- VENT unwinds when (D + 1 + s) / 2 > D + 1 − s: s = ⌊(D + 1) / 3⌋ + 1 (D = 1, 3, 9 → 1, 2, 4).
+- SELF unwinds after 1 scramble round, at every D.
+Kill: at any D, the median over seeds 1–20 differs from the prediction.
+
+**K15 (EMPIRICAL).** The same with one wrong answer per round from the teacher (the answer of another question on the
+sheet). Kill if SELF's final held-out accuracy (10 fresh layouts after 20 scramble rounds, D = 3) is below PLAIN's on
+more than 10 of 20 seeds. Reported beside it: VENT.
+
+**Stage 7b, after the stage-7 build check fired (written before this code ran).** Every median was slower than the
+arithmetic. The proposed cause: a random scramble often returns some question to its home position, and there the
+positional commitment is confirmed (SELF's record for it holds; VENT vents only where the child was wrong). Test: the
+teacher scrambles with derangements (no question returns to its home position); everything else as stage 7. If the
+cause is right, no median exceeds the arithmetic: PLAIN ≤ D + 2, VENT ≤ ⌊(D + 1)/3⌋ + 1, SELF = 1. (A median may fall
+below, since a question met earlier at a position adds to the truth's score.) Kill: any median above its bound, or SELF's
+median other than 1.

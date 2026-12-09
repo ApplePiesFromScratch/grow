@@ -190,13 +190,33 @@ def hand_first(plant=False):
     acts = {rooster.choose(kind, G, (x, 10 - x), None, {rooster.RUN: True, rooster.CHASE: True}, 0) for x in range(11)}
     return acts == {rooster.CHASE}, f"step 1 actions: {sorted('chase' if a == rooster.CHASE else 'run' for a in acts)}"
 
+def self_unwinds(kind="SELF"):
+    """Under derangement scrambles, SELF unwinds after exactly one round, whatever the drill."""
+    import nursery
+    got = [nursery.teach(s, kind, D, deranged=True)["unwound"] for s in range(1, 6) for D in (1, 9)]
+    return all(u == 1 for u in got), f"{kind} unwound after {sorted(set(got))} round(s), seeds 1-5, D = 1 and 9"
+
+def nursery_books(tamper=False):
+    import nursery
+    c = nursery.Child("VENT")
+    rng = __import__("random").Random(3)
+    sheet = nursery.make_sheet(rng)
+    for r in range(6):
+        lay = sheet if r < 3 else nursery.derange(rng, sheet)
+        for p, q in enumerate(lay):
+            c.learn(p, q, c.answer(p, q), q[0] * q[1])
+    if tamper:
+        c.vented += 1
+    return c.laid == c.held() + c.vented and c.vented > 0, f"laid {c.laid} = held {c.held()} + vented {c.vented}"
+
 def quoted():
     """Every result line the README quotes is in an output file."""
     outs = "".join(open(f).read() for f in ("out_seed1.txt", "out_seed2.txt", "out_spread.txt", "out_grow.txt",
                                              "out_grow2.txt", "out_summary.txt", "out_seed2_full.txt",
                                              "out_b_diag_seed1.txt", "out_u_kills.txt", "out_u5b_kills.txt",
-                                             "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] ).*$",
+                                             "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt",
+                                             "out_n7b_summary.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b ).*$",
                        open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")
@@ -223,6 +243,8 @@ CHECKS = [
     ("U2 CAL holds still when a batch is already as good as its best", cal_holds, lambda: cal_holds(True)),
     ("R1 the rooster world's action gap is one constant (linear)", linear_gap, lambda: linear_gap(True)),
     ("R2 HAND's first step is all chase (the hand held)", hand_first, lambda: hand_first(True)),
+    ("N1 the self-row unwinds in one round under derangement", self_unwinds, lambda: self_unwinds("PLAIN")),
+    ("N2 the nursery's books shut (laid = held + vented)", nursery_books, lambda: nursery_books(True)),
     ("Q every quoted result line is in an output file", quoted, quoted_plant),
 ]
 

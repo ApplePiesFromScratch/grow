@@ -1,0 +1,10 @@
+N7b D 1 PLAIN: median 3 (bound 3): within; range 3-7
+N7b D 1 VENT: median 1 (bound 1): within; range 1-1
+N7b D 1 SELF: median 1 (bound 1, exactly): within; range 1-1
+N7b D 3 PLAIN: median 5 (bound 5): within; range 5-5
+N7b D 3 VENT: median 2.5 (bound 2): ABOVE; range 2-3
+N7b D 3 SELF: median 1 (bound 1, exactly): within; range 1-1
+N7b D 9 PLAIN: median 11 (bound 11): within; range 11-11
+N7b D 9 VENT: median 5 (bound 4): ABOVE; range 4-5
+N7b D 9 SELF: median 1 (bound 1, exactly): within; range 1-1
+N7b: KILL: a median above its bound
