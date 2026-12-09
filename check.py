@@ -230,8 +230,8 @@ def quoted():
                                              "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt",
                                              "out_n7b_summary.txt", "out_s8.txt", "out_l1_summary.txt",
                                              "out_l3_summary.txt", "out_l4.txt", "out_l9c.txt", "out_f10.txt",
-                                             "out_f1_diag.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b |S8 |C[0-9] |L[0-9] |L9c |F[0-9] ).*$",
+                                             "out_f1_diag.txt", "out_a1.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b |S8 |C[0-9] |L[0-9] |L9c |F[0-9] |A[0-9] ).*$",
                        open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")

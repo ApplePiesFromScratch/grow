@@ -369,3 +369,14 @@ unit of position history at some answer, so position's total pressure, D + 1 + s
 (conductance 0). Position records fall by one each scramble round (D after the drill), so all are silenced after D + 1
 rounds and the reading is the pair's alone. Predicted: field SELF unwinds after exactly D + 1 rounds (2, 4, 10), on
 every seed. Kill: any seed off the prediction in F2 or F3.
+
+## Constants audit: the equal start (written before this code ran)
+
+James: "identicality is on the reification nose; potential hidden constant bug". Every equal start in grow sets each
+conductance to 8 grains-units, and every teacher draws its conductances from 1..16 (mean 8.5): the equal start sits at
+the centre of the teacher's range. If the stage-1 results lean on that, the start carried knowledge of the teacher.
+**A1.** Stage 1 (T4/T6 setting, seeds 3–12): the TWO-CUT learner and the seed-1-tuned CONTROL (rate 8), each started
+with every conductance at 1, 8 and 64. Kill if TWO-CUT's held-out error is worse than CONTROL's on more than 5 of 10
+seeds at start 1 or at start 64 (the stage-1 claim must not depend on starting at the teacher's centre).
+**A2.** T5 (equal start beat random): reported for the starts 1, 8 and 64 against the random start, no kill line; if the
+equal start wins only at 8, T5 is recorded as resting on the hidden constant.

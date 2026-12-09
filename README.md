@@ -34,7 +34,7 @@ edges from the 0 place are plain two-way conductances, the outlet; without an ou
 | Define a loss, then learn by reducing it | ought first | an error formed as an object, then sent backward | Learning is a relation between two cuts of one settling: free, and nudged toward the target. Each conductance reads only its own drop. | T1, V1 |
 | Take the nudge to zero (equilibrium propagation) | a limit | an independent variable shrinking to 0 | The nudge is carried as a reading anchored at 0, β = (0; 1). One solve, no limit. | T1 |
 | A learning rate, tuned | ought | a constant chosen before the relation is read | The step is an anchored ratio read from the error: move until the error's linear reading says 0. A still signal is θ: no step. | T3, T4, T6 |
-| Random starting position | ought | noise presumed necessary to break symmetry | Every conductance starts equal. | T5 |
+| Random starting position | ought | noise presumed necessary to break symmetry | Every conductance starts equal, which is a constant too (see the audit below): no start is neutral. | T5, A1, A2 |
 | Fix the size first, then train | ought | complexity presumed before the task asks for it | Start with no hidden places; grow only at a stall, from where demands conflict. | G1, G2 |
 | Floats as the alphabet | a cut, hidden | rounding presumed harmless | Conductances are whole numbers of grains (1/1024). A fixed step below half a grain moves nothing: rates of 1/2048 and below left the error exactly at its start. | `out_seed1.txt` |
 | Backpropagation as fundamental | anchor choice | one direction presumed | Its numbers come out of the two-cut reading with no backward pass. Which direction is cheap depends on where the anchor sits. | T1 |
@@ -68,7 +68,8 @@ S5 T6 control's held-out error over TWO-CUT's, seeds 3-22: smallest 13, geometri
 
 - The step read from the error beat the tuned rate on 20 of 20 fresh seeds, even when the control got its best rate
   chosen on each seed's own held-out set.
-- An equal starting position did better than a random one (T5, one seed).
+- An equal starting position did better than a random one on seed 2 (T5). The constants audit below shows this rests
+  on the value of the start, so it is not a general finding.
 - The anchored step is the Polyak step (1969), for a task whose smallest error is 0. Here it is read as a ratio of
   two readings, and it refuses when its divisor is still.
 
@@ -99,6 +100,26 @@ What this shows:
   held-out error on this task: one seed better, three worse.
 
 Neither growth kill line was met, each by one seed or less. These are reported as no gain, not as wins.
+
+### The constants audit: the equal start
+
+Every equal start in grow sets each conductance to 8, and every teacher draws its conductances from 1 to 16 (mean 8.5):
+the equal start sits at the centre of the teacher's range, which could carry knowledge of the teacher into the learner.
+Rerun at starts 1, 8 and 64 (seeds 3–12):
+
+```
+A1 start 1: TWO-CUT worse than CONTROL on 0 of 10 (CONTROL failed on 0)
+A1 start 64: TWO-CUT worse than CONTROL on 0 of 10 (CONTROL failed on 0)
+A2 start 1: equal start beat the random start on 2 of 10
+A2 start 8: equal start beat the random start on 6 of 10
+A2 start 64: equal start beat the random start on 8 of 10
+```
+
+- **The step read from the error doesn't depend on the start.** TWO-CUT beat the control at every start.
+- **The fixed rate did.** Tuned at start 8, the control's held-out error grows about ten-thousandfold at starts 1 and
+  64: a constant tuned in one context carries that context.
+- **"Equal beats random" was the start's value, not a finding.** It went 2, 6 and 8 of 10 at the three starts. An equal
+  start is a constant like any other: there is no neutral start, only a starting position with its own loaded history.
 
 ### Stage 4: no learning constant, and what depth needs (diagnostic, seed 1; no sealed read)
 
