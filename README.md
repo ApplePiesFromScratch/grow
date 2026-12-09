@@ -252,6 +252,27 @@ N7b D 9 SELF: median 1 (bound 1, exactly): within; range 1-1
 - **One wrong teacher answer per round separated nothing** (all three perfect after 20 rounds). That test needed an
   instrument check and didn't have one.
 
+### Stage 8: seeds, not records
+
+A night falls between two sheets: 12 questions, then 16 new ones. What crosses it? Every child is a SELF child, and they
+differ only in what they carry:
+- KEEP carries everything, every count and every record.
+- SEED carries a seed: for each kind of commitment, the sign of its checked record, two numbers. On the new sheet, each
+  new commitment starts from its kind's sign.
+- BLANK carries nothing.
+
+```
+S8 KEEP: median unwound after 1 scramble rounds on sheet 2 (range 1-1); carried across the night 106 numbers (median)
+S8 SEED: median unwound after 0 scramble rounds on sheet 2 (range 0-0); carried across the night 2 numbers (median)
+S8 BLANK: median unwound after 1 scramble rounds on sheet 2 (range 1-1); carried across the night 0 numbers (median)
+```
+
+The seed child never forms the shortcut on the new sheet. Two numbers, "commitments of this kind held; that kind
+snapped", carry the method into a context the records never saw. Its 106 numbers left KEEP no better off than BLANK,
+because its records belong to questions and positions that the new sheet only partly shares. A method compressed into
+a bias vector regrows the structure in a new context, and a full record doesn't. These were the first predictions in grow
+computed with the coincidences counted, and they held exactly, on every seed.
+
 ### In Lean: what grow can prove (FORCED)
 
 `lean/Grow.lean` uses Lean 4.36's core alone: no Mathlib, no `simp`, no `omega`. Every theorem depends on no axiom, and
@@ -322,6 +343,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `unwind.py`, `kills5.py`, `kills5b.py` | stage 5: the switched stream, the five learners, the kill lines |
 | `rooster.py` | stage 6: actions that produce data, the wound frame, GREEDY, RIGOR, HAND |
 | `nursery.py` | stage 7: the child as a bias vector matrix (PLAIN, VENT, SELF), the drill and the scramble |
+| `seeds.py` | stage 8: what crosses the night (KEEP, SEED, BLANK) |
 | `lean/Grow.lean`, `tools/lean_gate.py` | the proofs, and the gate that requires every theorem to depend on no axiom |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |

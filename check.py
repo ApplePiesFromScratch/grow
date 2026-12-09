@@ -209,14 +209,20 @@ def nursery_books(tamper=False):
         c.vented += 1
     return c.laid == c.held() + c.vented and c.vented > 0, f"laid {c.laid} = held {c.held()} + vented {c.vented}"
 
+def seed_transfers(carry="SEED"):
+    """A two-number seed carries the method to a new sheet: no shortcut forms (unwound at round 0)."""
+    import seeds
+    got = [seeds.run(s, carry)[0] for s in range(1, 6)]
+    return all(u == 0 for u in got), f"{carry} unwound at round(s) {sorted(set(got))} on sheet 2, seeds 1-5"
+
 def quoted():
     """Every result line the README quotes is in an output file."""
     outs = "".join(open(f).read() for f in ("out_seed1.txt", "out_seed2.txt", "out_spread.txt", "out_grow.txt",
                                              "out_grow2.txt", "out_summary.txt", "out_seed2_full.txt",
                                              "out_b_diag_seed1.txt", "out_u_kills.txt", "out_u5b_kills.txt",
                                              "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt",
-                                             "out_n7b_summary.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b ).*$",
+                                             "out_n7b_summary.txt", "out_s8.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b |S8 ).*$",
                        open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")
@@ -245,6 +251,7 @@ CHECKS = [
     ("R2 HAND's first step is all chase (the hand held)", hand_first, lambda: hand_first(True)),
     ("N1 the self-row unwinds in one round under derangement", self_unwinds, lambda: self_unwinds("PLAIN")),
     ("N2 the nursery's books shut (laid = held + vented)", nursery_books, lambda: nursery_books(True)),
+    ("S8 a two-number seed carries the method to a new sheet", seed_transfers, lambda: seed_transfers("BLANK")),
     ("Q every quoted result line is in an output file", quoted, quoted_plant),
 ]
 

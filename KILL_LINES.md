@@ -281,3 +281,29 @@ teacher scrambles with derangements (no question returns to its home position); 
 cause is right, no median exceeds the arithmetic: PLAIN ≤ D + 2, VENT ≤ ⌊(D + 1)/3⌋ + 1, SELF = 1. (A median may fall
 below, since a question met earlier at a position adds to the truth's score.) Kill: any median above its bound, or SELF's
 median other than 1.
+
+## Stage 8: seeds, not records (written before this code ran)
+
+James: memory as seeds more than anchors: a large method compressed into heuristics, bias vectors that regrow the
+structure in a new context. Every child below is a SELF child (stage 7); they differ only in what crosses the night
+between two sheets.
+
+**The curriculum.** Sheet 1: 12 questions, D = 3 drill rounds, then 6 derangement scrambles. The night. Sheet 2: 16 new
+questions (all 16 products different, none shared with sheet 1), D = 3 drill rounds, then derangement scrambles. On
+sheet 2 the child answers 5 fresh held-out layouts after the drill, before any scramble (round 0), and after each
+scramble round; it has unwound when all are right.
+
+**What crosses the night.**
+- KEEP: everything, every count and every record.
+- SEED: only a seed: for each kind of commitment (position, pair), the sign of its kind's summed checked record on
+  sheet 1. On sheet 2 each new commitment's record starts at its kind's sign (+1 or −1). Two numbers.
+- BLANK: nothing.
+
+**Predicted, with the coincidences counted (derangements during training; held-out layouts random).**
+- BLANK forms the shortcut on sheet 2 and unwinds after 1 scramble round (stage 7b).
+- KEEP: positions 0–11 carry negative records from sheet 1, so no shortcut there; positions 12–15 are new, with no
+  record, so the shortcut forms there and unwinds after 1 round.
+- SEED: every position-commitment starts at −1 and every pair-commitment at +1, so the pair is read from the first
+  drill round and the shortcut never forms: unwound at round 0.
+- Memory carried across the night: SEED 2 numbers; KEEP every count and record.
+Kill: on seeds 1–20, the median unwinding round differs from these (SEED 0, KEEP 1, BLANK 1).

@@ -1,0 +1,3 @@
+S8 KEEP: median unwound after 1 scramble rounds on sheet 2 (range 1-1); carried across the night 106 numbers (median)
+S8 SEED: median unwound after 0 scramble rounds on sheet 2 (range 0-0); carried across the night 2 numbers (median)
+S8 BLANK: median unwound after 1 scramble rounds on sheet 2 (range 1-1); carried across the night 0 numbers (median)
