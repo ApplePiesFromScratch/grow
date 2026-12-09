@@ -327,6 +327,33 @@ L9c t 1026 (3.0 laps): median overlap above chance 0.101
 So LACE learns, in a sense with different constraints from stages 1–8: no target, a shared memory with no owner, a fixed
 forgetting window, and refusal as the shaping force. What it keeps is where headings have been able to keep going.
 
+### Stage 10: the field child
+
+James: bias is better described as a pressure field than as discrete vectors snapping at convergence; "coincidence
+happens after a cut because you have to frame it". The nursery child answers by argmax. The field child answers by
+balance: every active commitment presses toward each answer it holds with conductance history / load, and the reading
+is where the pressures balance, Σ g·a / Σ g, a resistor network's settled potential, kept exact. It becomes a whole
+number only at the mouth (nearest, half to even), and "right" means the mouth lands on the truth.
+
+```
+F1 diag 2280 cases: field failed to move toward A in 0 steps; argmax changed verdict more than through one tie in 0 cases; the mouth stepped more than once in 2228 cases; the right/wrong verdict at the mouth flipped more than once in 0 cases
+F2 D 3 field PLAIN: unwound after ['never'] on seeds 1-20 (median 99)
+F3 D 1 field SELF: unwound after [2] on seeds 1-20 (median 2)
+F3 D 3 field SELF: unwound after [4] on seeds 1-20 (median 4)
+F3 D 9 field SELF: unwound after [10] on seeds 1-20 (median 10)
+```
+
+- **The steps live in the cut, and the cut's alphabet decides how many.** As one commitment's pressure grows, the field
+  moves at every step and never jumps. Read as right/wrong, it flips once; read by argmax, once through a tie; read as a
+  whole number, it steps through every number between the two answers. The sealed version of this line was wrong (it
+  said the whole-number reading steps once); the enumeration above was read after it failed, and is labelled so.
+- **In a field, diffuse pressure doesn't cancel.** Scrambles spread position's history over many answers. Argmax ignores
+  a spread vote, but a field is pulled by all of it, and position's total pressure grows twice as fast as the pair's. The
+  field child without a self-row never unwinds, at any drill length, on any seed.
+- **In a field, the self-row is necessary, not optional.** With commitments silenced once their checked record goes
+  negative, the field child unwinds after exactly D + 1 rounds on every seed, as predicted. In argmax a self-row made
+  unwinding faster; in a field it is the only thing that makes it happen.
+
 ### In Lean: what grow can prove (FORCED)
 
 `lean/Grow.lean` uses Lean 4.36's core alone: no Mathlib, no `simp`, no `omega`. Every theorem depends on no axiom, and
@@ -398,6 +425,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `rooster.py` | stage 6: actions that produce data, the wound frame, GREEDY, RIGOR, HAND |
 | `nursery.py` | stage 7: the child as a bias vector matrix (PLAIN, VENT, SELF), the drill and the scramble |
 | `seeds.py` | stage 8: what crosses the night (KEEP, SEED, BLANK) |
+| `field.py` | stage 10: the field child (readings where pressures balance, cut only by the mouth) |
 | `lace/` | stage 9: James's LACE sketch, its port, the desk harness and stub, the tests; `tools/lace_check.py` compiles the C and compares |
 | `lean/Grow.lean`, `tools/lean_gate.py` | the proofs, and the gate that requires every theorem to depend on no axiom |
 | `check.py` | the gate |

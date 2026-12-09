@@ -345,3 +345,27 @@ Reported: J(t) − chance at t = 0, 43, 85, 170, 342, 684, by median.
 forgetting carry's phase, the excess overlap J(t) − chance peaks at whole laps and dips between them. Read t = 171, 342,
 513, 684, 855, 1026 (half-lap steps). Kill if J(342) − chance is not above both J(171) and J(513) − chance, or J(684)
 not above J(513) and J(855), on more than 10 of 20 seeds (counted per seed: both conditions must hold).
+
+## Stage 10: the field child (written before this code ran)
+
+James: bias is better described as a pressure field than as discrete vectors snapping at convergence, and "coincidence
+happens after a cut because you have to frame it". The stage-7 child is discrete: it answers by argmax. The field child
+answers by balance: every active commitment presses toward each answer it holds, with conductance history / load, and
+the reading is where the pressures balance, the weighted mean Σ g·a / Σ g (a resistor network's settled potential).
+The reading is exact (a fraction); it is cut to a whole number only by the mouth (nearest, half to even), and "right"
+means the mouth lands on the truth.
+
+**F1, where the step lives (FORCED).** One question: the pair's history for the truth T is fixed at h (2..20), and the
+position's history for another answer A (with A − T from −60 to 60, not 0) grows from 0 to 20. Kill if, in any case:
+the field reading fails to move strictly toward A at every step; or the argmax reading changes more than once; or the
+field reading cut by the mouth changes more than once. (The field moves at every step; the steps exist only at cuts.)
+
+**F2, diffuse pressure in a field (predicted, derangements, D = 1, 3, 9, seeds 1–20).** In argmax, the positional
+history spread over many answers by the scrambles cancels out. In a field it still pulls: each scramble round adds one
+unit of position history at some answer, so position's total pressure, D + 1 + s, grows twice as fast as the pair's,
+(D + 1 + s)/2. Predicted: the field PLAIN child never unwinds within 20 scramble rounds, at any D, on any seed.
+
+**F3, the self-row in a field.** Field SELF: a commitment whose checked record has gone negative is silenced
+(conductance 0). Position records fall by one each scramble round (D after the drill), so all are silenced after D + 1
+rounds and the reading is the pair's alone. Predicted: field SELF unwinds after exactly D + 1 rounds (2, 4, 10), on
+every seed. Kill: any seed off the prediction in F2 or F3.

@@ -1,0 +1,1 @@
+F1 diag 2280 cases: field failed to move toward A in 0 steps; argmax changed verdict more than through one tie in 0 cases; the mouth stepped more than once in 2228 cases; the right/wrong verdict at the mouth flipped more than once in 0 cases

@@ -1,0 +1,7 @@
+F1 2280 cases: 2228 breaks
+F2 D 1 field PLAIN: unwound after ['never'] on seeds 1-20 (median 99)
+F3 D 1 field SELF: unwound after [2] on seeds 1-20 (median 2)
+F2 D 3 field PLAIN: unwound after ['never'] on seeds 1-20 (median 99)
+F3 D 3 field SELF: unwound after [4] on seeds 1-20 (median 4)
+F2 D 9 field PLAIN: unwound after ['never'] on seeds 1-20 (median 99)
+F3 D 9 field SELF: unwound after [10] on seeds 1-20 (median 10)

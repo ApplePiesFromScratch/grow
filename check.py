@@ -215,6 +215,13 @@ def seed_transfers(carry="SEED"):
     got = [seeds.run(s, carry)[0] for s in range(1, 6)]
     return all(u == 0 for u in got), f"{carry} unwound at round(s) {sorted(set(got))} on sheet 2, seeds 1-5"
 
+def field_self(kind="SELF"):
+    """The field child with a self-row unwinds after exactly D + 1 rounds; without one, never."""
+    import field
+    got = [field.teach(s, kind, D) for s in (1, 2, 3) for D in (1, 3)]
+    want = [D + 1 for s in (1, 2, 3) for D in (1, 3)]
+    return got == want, f"field {kind} unwound after {got} (predicted {want})"
+
 def quoted():
     """Every result line the README quotes is in an output file."""
     outs = "".join(open(f).read() for f in ("out_seed1.txt", "out_seed2.txt", "out_spread.txt", "out_grow.txt",
@@ -222,8 +229,9 @@ def quoted():
                                              "out_b_diag_seed1.txt", "out_u_kills.txt", "out_u5b_kills.txt",
                                              "out_u_diag.txt", "out_r_kills.txt", "out_r_diag.txt",
                                              "out_n7b_summary.txt", "out_s8.txt", "out_l1_summary.txt",
-                                             "out_l3_summary.txt", "out_l4.txt", "out_l9c.txt"))
-    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b |S8 |C[0-9] |L[0-9] |L9c ).*$",
+                                             "out_l3_summary.txt", "out_l4.txt", "out_l9c.txt", "out_f10.txt",
+                                             "out_f1_diag.txt"))
+    lines = re.findall(r"^(?:tune |seed |T6 |G[0-9] |chosen |S[0-9] |D[0-9] |K[0-9]+ |M5b |X[0-9] |N7b |S8 |C[0-9] |L[0-9] |L9c |F[0-9] ).*$",
                        open("README.md").read(), re.M)
     miss = [l for l in lines if l not in outs]
     return not miss and len(lines) > 0, f"{len(lines)} quoted lines, {len(miss)} not in the outputs" + (f": {miss[0][:60]}" if miss else "")
@@ -253,6 +261,7 @@ CHECKS = [
     ("N1 the self-row unwinds in one round under derangement", self_unwinds, lambda: self_unwinds("PLAIN")),
     ("N2 the nursery's books shut (laid = held + vented)", nursery_books, lambda: nursery_books(True)),
     ("S8 a two-number seed carries the method to a new sheet", seed_transfers, lambda: seed_transfers("BLANK")),
+    ("F3 the field child with a self-row unwinds after D + 1 rounds", field_self, lambda: field_self("PLAIN")),
     ("Q every quoted result line is in an output file", quoted, quoted_plant),
 ]
 
