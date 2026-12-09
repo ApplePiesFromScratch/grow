@@ -1,0 +1,2 @@
+C1 wall coherence above no-wall on 20 of 20 seeds: holds
+C1 mean coherence with the wall 1.121 (lowest 1.079); without 1.010 (highest 1.017)

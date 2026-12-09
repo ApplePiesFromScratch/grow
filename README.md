@@ -273,6 +273,48 @@ because its records belong to questions and positions that the new sheet only pa
 a bias vector regrows the structure in a new context, and a full record doesn't. These were the first predictions in grow
 computed with the coincidences counted, and they held exactly, on every seed.
 
+### Stage 9: LACE, learning under other constraints
+
+LACE is James Pugmire's sketch for an Arduino Uno (`lace/lace.ino`, from the chip repository). 96 headings move on a
+glass of 8,192 dots under four rules:
+1. A heading steps straight.
+2. Where it stands, it lays a lit dot.
+3. A carry walks the glass at an odd stride and gives up lit dots as it passes: the forgetting, visiting every dot once a
+   lap.
+4. A dark dot ahead reads as a wall (θ), so the heading turns toward the open side.
+
+No dot stores "network"; the lanes are the configuration of laying against forgetting under the wall rule. There is no
+teacher and no target. `lace/lace.py` is a line-for-line port, checked against the sketch itself compiled on the desk:
+the two are identical byte for byte after 777 and 3,000 latches (glass, counters, cursor, every heading).
+
+```
+C1 wall coherence above no-wall on 20 of 20 seeds: holds
+C1 mean coherence with the wall 1.121 (lowest 1.079); without 1.010 (highest 1.017)
+C2 glass all dark after a pause of 342 latches on 20 of 20 seeds: holds
+L4 t 0: median overlap above chance 0.519 (range 0.490 to 0.540)
+L4 t 85: median overlap above chance 0.168 (range 0.138 to 0.201)
+L4 t 170: median overlap above chance 0.064 (range 0.044 to 0.097)
+L4 t 342: median overlap above chance 0.138 (range 0.111 to 0.149)
+C5 pause 85, resume 85: overlap above the wiped baseline on 20 of 20: holds
+L5 median overlap: seeded 0.547; wiped 0.406
+```
+
+- **θ does work.** Without the wall, lit dots scatter like noise (coherence 1.01). With it, they keep company (1.12):
+  the lanes are made by the refusal.
+- **Recall or prune, exactly.** With the headings paused, one lap of the carry leaves the glass entirely dark, whatever it
+  held. A dot survives only if something re-lays it within the lap. James's description of his own memory ("if I don't
+  call it back within a time frame, it's pruned") is LACE's fourth rule.
+- **The memory horizon is about a lap.** Overlap with an earlier glass falls to near chance by half a lap. A first
+  version of this test read nothing, because its regrowth window lay beyond the horizon.
+- **Seeds regrow structure, inside the horizon.** After a quarter-lap pause, what survived steers the regrowth: overlap
+  with the old network 0.547, against 0.406 from a glass wiped dark.
+- **Part of the memory is the forgetting's own rhythm.** The overlap falls, then rises again at one full lap (0.138
+  against 0.064 at half a lap). Whether a dot is lit depends on how long since the carry last passed, and after a lap the
+  carry is back at the same phase. A coincidence appears where the carry's cut meets itself.
+
+So LACE learns, in a sense with different constraints from stages 1–8: no target, a shared memory with no owner, a fixed
+forgetting window, and refusal as the shaping force. What it keeps is where headings have been able to keep going.
+
 ### In Lean: what grow can prove (FORCED)
 
 `lean/Grow.lean` uses Lean 4.36's core alone: no Mathlib, no `simp`, no `omega`. Every theorem depends on no axiom, and
@@ -344,6 +386,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `rooster.py` | stage 6: actions that produce data, the wound frame, GREEDY, RIGOR, HAND |
 | `nursery.py` | stage 7: the child as a bias vector matrix (PLAIN, VENT, SELF), the drill and the scramble |
 | `seeds.py` | stage 8: what crosses the night (KEEP, SEED, BLANK) |
+| `lace/` | stage 9: James's LACE sketch, its port, the desk harness and stub, the tests; `tools/lace_check.py` compiles the C and compares |
 | `lean/Grow.lean`, `tools/lean_gate.py` | the proofs, and the gate that requires every theorem to depend on no axiom |
 | `check.py` | the gate |
 | `summarize.py` | the aggregate lines, computed from the outputs |

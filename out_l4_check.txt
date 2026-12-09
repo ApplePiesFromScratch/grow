@@ -1,0 +1,1 @@
+instrument check, seed 1: J(85) - chance = 0.19648693637002493 -> passes

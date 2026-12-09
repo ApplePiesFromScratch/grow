@@ -1,0 +1,11 @@
+C2 glass all dark after a pause of 342 latches on 20 of 20 seeds: holds
+C3 quarter-lap pause (k 85): overlap above the wiped baseline on 9 of 20: KILL
+C3 full-lap pause (k 342): overlap equal to the baseline, same state, on 0 of 20: KILL
+L3 k 0: median overlap with the old network 0.457; wiped baseline 0.444
+L3 k 85: median overlap with the old network 0.480; wiped baseline 0.478
+L3 k 170: median overlap with the old network 0.562; wiped baseline 0.558
+L3 k 256: median overlap with the old network 0.469; wiped baseline 0.475
+L3 k 342: median overlap with the old network 0.455; wiped baseline 0.455
+C3 full-lap pause: overlap equal to the wiped baseline's (the sealed reading) on 20 of 20
+C3 seed 1 after the full-lap pause, fields that differ between paused and wiped: ['forgot']
+C3 seed 1 after 1200 more latches, glass identical: True; headings identical: True

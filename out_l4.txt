@@ -1,0 +1,9 @@
+C4 excess overlap at 85 latches above that at 684 on 20 of 20: holds
+L4 t 0: median overlap above chance 0.519 (range 0.490 to 0.540)
+L4 t 43: median overlap above chance 0.289 (range 0.258 to 0.312)
+L4 t 85: median overlap above chance 0.168 (range 0.138 to 0.201)
+L4 t 170: median overlap above chance 0.064 (range 0.044 to 0.097)
+L4 t 342: median overlap above chance 0.138 (range 0.111 to 0.149)
+L4 t 684: median overlap above chance 0.108 (range 0.082 to 0.131)
+C5 pause 85, resume 85: overlap above the wiped baseline on 20 of 20: holds
+L5 median overlap: seeded 0.547; wiped 0.406

@@ -307,3 +307,36 @@ scramble round; it has unwound when all are right.
   drill round and the shortcut never forms: unwound at round 0.
 - Memory carried across the night: SEED 2 numbers; KEEP every count and record.
 Kill: on seeds 1–20, the median unwinding round differs from these (SEED 0, KEEP 1, BLANK 1).
+
+## Stage 9: LACE as learning under other constraints (written before this code ran)
+
+LACE (James's sketch, `lace/lace.ino`): 96 headings on a glass of 8,192 dots. Each latch: the forgetting carry clears
+dots at an odd stride (every dot once a lap); each heading reads three dots 9 ahead (straight, and 4/64 of a turn each
+side), turns away from dark (θ: a wall), steps, and lays a lit dot. No teacher, no target. Here the bar is 4 (24 dots
+forgotten a latch), so one lap of the carry is 8192 / 24 = 341⅓ latches.
+
+**C0, the port.** A Python port of the latch. Kill: after 3,000 latches from the C sketch's own start, the port's glass,
+counters (laid, forgot), cursor and every heading's place and direction differ from the C sketch compiled on the desk.
+
+**C1, θ does work (the ablation).** Coherence: among lit dots, the share of their 4 neighbours that are lit, divided by
+the glass's lit share (1 means scattered like noise; above 1 means lit dots keep company). After 3,600 latches: kill if
+the wall rule's coherence is not above the no-wall build's (reads always open) on more than 10 of 20 seeds.
+
+**C2, recall or prune, exact.** Pause the laying (the headings stop) while the carry runs on. Prediction (FORCED by the
+odd stride): once the pause covers a full lap (342 latches), the glass is all dark, whatever it held. Kill: any dot lit
+after a pause of 342 latches, on any of 20 seeds.
+
+**C3, seeds regrow structure.** After 3,600 latches, take the lit set S. Pause for k latches, resume for 1,200, and take
+S'. The baseline: the same headings resume on a glass wiped dark at the pause. Overlap J = |S ∩ S'| / |S ∪ S'|.
+- Kill if, at k = 85 (a quarter lap), J is not above the baseline's on more than 10 of 20 seeds.
+- Kill if, at k = 342 (a full lap), J differs from the baseline's on any seed (by C2 the states are the same).
+Reported, no kill line: J at k = 0, 170, 256.
+
+**Stage 9b, after C3 read nothing (written before this code ran).** Chance overlap for two glasses with lit shares p and
+q (placed independently): pq / (p + q − pq). From the glass at 3,600 latches, continue without a pause and read the
+overlap J(t) after t latches.
+- Instrument check, seed 1 first: J(85) must exceed chance; if not, stop and report.
+- C4, the memory horizon. Kill if J(85) − chance is not above J(684) − chance on more than 10 of 20 seeds.
+- C5, seeds inside the horizon. Pause k = 85, resume r = 85, against the wiped baseline (same headings, glass dark at
+  the pause). Kill if J is not above the baseline's on more than 10 of 20 seeds.
+Reported: J(t) − chance at t = 0, 43, 85, 170, 342, 684, by median.
