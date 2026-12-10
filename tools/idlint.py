@@ -5,7 +5,7 @@ Two methods whose outputs agree on some inputs stay two methods: what each takes
 generator, a configuration between boundaries, an adjoined infinitesimal, a reading and its moves) is not carried
 by the agreement. Write the agreement, the inputs it holds on, and each side's primitives. Do not write that one is
 the other, coincides with it, reduces to it, is known elsewhere as it, or that reaching the same output confirms it.
-See rigor docs/CONFLATIONS.md.
+See rigor docs/RIGOR.md rules 10 and 11 and docs/IDENTITY_VECTOR.md for the variants.
 
 A phrase inside `backticks` or "double quotes" is only named, and passes. Fenced code blocks in .md are skipped.
 Files and lines listed in tools/idlint_skip.txt are skipped, each with its reason (verbatim sources are not ours).
@@ -24,7 +24,15 @@ IDENTITY = re.compile(
     r"is isomorphic to|is nothing but|"
     r"confirmation(?:,| that the route works,) not (?:a )?discovery|route differs, not the destination|"
     r"same destination|wears its engineering|(?:is|has) the same shape as|"
-    r"(?:is|are) (?:exactly |precisely )?the (?:Polyak|Newton|Simpson|Hebbian|Bayes|Kalman|adjoint)\w*(?: step| rule| method| gradient)?\b)",
+    r"(?:is|are) (?:exactly |precisely )?the (?:Polyak|Newton|Simpson|Hebbian|Bayes|Kalman|adjoint)\w*(?: step| rule| method| gradient)?\b|"
+    # v2, the variants (IDENTITY_VECTOR.md): subsumption, priority, limit, merged class, persistence, verdict
+    r"(?:is|are) (?:just |merely |only )?(?:a |an )?special cases? of|in disguise\b|"
+    r"(?:is|are) (?:really|essentially|secretly|fundamentally) (?:a|an|the|just)\b|boils? down to\b|nothing more than\b|"
+    r"re-?discover\w*|re-?invent\w*|nothing new\b|"
+    r"recovers? (?:the )?(?:full )?(?:classical|standard|textbook|ordinary|usual|calculi)\b|emerges? as (?:the|a|an)\b|continuum limit of\b|"
+    r"two sides of (?:the )?same coin|one and the same\b|equivalent (?:formulations?|descriptions?|pictures?|theories)\b|"
+    r"is the same (?:thing|object|entity|system|agent|child|person) (?:as|over|across)\b|identical (?:copies|agents|children|units|starts?)\b|"
+    r"confirms? (?:the )?(?:standard|known|classical|established)\b|(?:is|are) (?:trivial|redundant) (?:given|because|since)\b)",
     re.I)
 EXTS = (".md", ".tex", ".txt", ".py", ".lean", ".c", ".h", ".ino", ".cpp")
 PLANTS = [
@@ -36,6 +44,25 @@ PLANTS = [
     "Schrödinger's order is equivalent to the path integral.",
     "The anchored step is the Polyak step.",
     "Doubling the push share has the same shape as sound's speed.",
+    # v2 plants, one or more per variant
+    "The readings are a special case of dual numbers.",
+    "This calculus is dual numbers in disguise.",
+    "Arithmetic is really just process.",
+    "The two-cut rule rediscovers coupled learning.",
+    "At n = 2 the carrier recovers the classical signature.",
+    "The state picture and the path picture are two sides of the same coin.",
+    "Both children start as identical copies.",
+    "The agreement confirms the standard result.",
+]
+CLEAN = [  # correct statements of agreement and difference: flagging any of these is the mirror error
+    "The outputs agree on every closure checked; the primitives differ.",
+    "The weights agree; the methods stay two.",
+    "Reproduce the failure, then fix it.",
+    "You cannot recover the pair from its value alone.",
+    "Agreement of outputs is checked on 300 random graphs.",
+    "At n = 2 the tables agree with the classical signature.",
+    "Schrödinger's order takes a state as primary; the path integral takes relations between boundaries.",
+    "Their outputs part at the first shared boundary.",
 ]
 
 
@@ -75,8 +102,10 @@ def targets():
 if __name__ == "__main__":
     if "--plant" in sys.argv:
         missed = [s for s in PLANTS if not flags_in(s)]
-        print(f"idlint plants: {len(PLANTS) - len(missed)} of {len(PLANTS)} caught" + (f"; MISSED {missed}" if missed else ""))
-        sys.exit(1 if missed else 0)
+        wrong = [s for s in CLEAN if flags_in(s)]
+        print(f"idlint plants: {len(PLANTS) - len(missed)} of {len(PLANTS)} caught" + (f"; MISSED {missed}" if missed else "")
+              + f"; clean sentences: {len(CLEAN) - len(wrong)} of {len(CLEAN)} pass" + (f"; FLAGGED {wrong}" if wrong else ""))
+        sys.exit(1 if missed or wrong else 0)
     sk = skips(); total = files = 0
     paths = [os.path.abspath(a) for a in sys.argv[1:]] or sorted(targets())
     for t in paths:
