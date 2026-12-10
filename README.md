@@ -37,7 +37,7 @@ edges from the 0 place are plain two-way conductances, the outlet; without an ou
 | Random starting position | ought | noise presumed necessary to break symmetry | Every conductance starts equal, which is a constant too (see the audit below): no start is neutral. | T5, A1, A2 |
 | Fix the size first, then train | ought | complexity presumed before the task asks for it | Start with no hidden places; grow only at a stall, from where demands conflict. | G1, G2 |
 | Floats as the alphabet | a cut, hidden | rounding presumed harmless | Conductances are whole numbers of grains (1/1024). A fixed step below half a grain moves nothing: rates of 1/2048 and below left the error exactly at its start. | `out_seed1.txt` |
-| Backpropagation as fundamental | anchor choice | one direction presumed | Its numbers come out of the two-cut reading with no backward pass. Which direction is cheap depends on where the anchor sits. | T1 |
+| Backpropagation as fundamental | anchor choice | one direction presumed | The two-cut reading gives the same numbers with no backward pass (T1); backpropagation takes a backward sweep over a computational graph as primitive. Which direction is cheap depends on where the anchor sits. | T1 |
 
 Steps the audit lists but this build doesn't test: softmax read as probability (a sharpness cut over a ranking), a
 regularisation penalty (an ought; the pattern's alternative is a conserved budget with venting), and epochs read as
@@ -45,13 +45,14 @@ time (counts of work, named).
 
 ## Results
 
-### T1 and V1: the two-cut signal is the textbook gradient, exactly (FORCED)
+### T1 and V1: the two-cut signal's numbers equal the textbook gradient's, exactly (FORCED)
 
 Each edge's learning signal is half the rate slot of its own drop mixed with itself, read at the nudged cut. On 200
 random networks it equals the gradient of ½(output − target)², computed separately by the adjoint system in plain
 fractions, on 5,200 of 5,200 edges. Through valves it does the same on 6,000 of 6,000 edges, with 2,747 of 2,752 open
 valves carrying a drop that is not 0. The planted fault, dropping one strip of mix, breaks it. No error is sent back:
-the gradient is a reading each conductance takes of itself.
+each conductance reads its signal from itself. The adjoint system reaches the same numbers by a backward solve; the two
+methods take different things as primitive.
 
 ### T4, T5 and T6: the step read from the error against a tuned rate (EMPIRICAL)
 
@@ -70,8 +71,9 @@ S5 T6 control's held-out error over TWO-CUT's, seeds 3-22: smallest 13, geometri
   chosen on each seed's own held-out set.
 - An equal starting position did better than a random one on seed 2 (T5). The constants audit below shows this rests
   on the value of the start, so it is not a general finding.
-- The anchored step is the Polyak step (1969), for a task whose smallest error is 0. Here it is read as a ratio of
-  two readings, and it refuses when its divisor is still.
+- The anchored step's outputs agree with the Polyak step (1969) on a task whose smallest error is 0. Polyak's step takes
+  a gradient over real-valued weights and a known optimal value as primitive; here the step is a ratio of two readings,
+  and it refuses when its divisor is still.
 
 ### G1 and G2: growing only when demands exceed what the shape supports (EMPIRICAL)
 
@@ -424,7 +426,9 @@ The builder fails the way the learner does, and the same checks catch it.
   EMPIRICAL, on sealed seeds. The mapping of the useful pattern onto stall, split and birth is STIPULATED.
 - **Prior art.**
   - Equilibrium propagation: Scellier and Bengio, 2017.
-  - Coupled learning in physical networks: Stern, Hexner, Rocks and Liu, 2021. The two-cut rule coincides with it.
+  - Coupled learning in physical networks: Stern, Hexner, Rocks and Liu, 2021. Its updates approach the gradient as its
+    physical nudge shrinks; the two-cut rule reaches the gradient's numbers with the nudge as a reading, β = (0; 1). The
+    outputs agree; coupled learning takes a material's free and clamped equilibria as primitive.
   - The Polyak step: Polyak, 1969.
   - Function-preserving growth: Net2Net, Chen, Goodfellow and Shlens, 2016.
   - Growing where error stalls: cascade-correlation, Fahlman and Lebiere, 1990.
