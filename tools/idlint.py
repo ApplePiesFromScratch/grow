@@ -32,7 +32,11 @@ IDENTITY = re.compile(
     r"recovers? (?:the )?(?:full )?(?:classical|standard|textbook|ordinary|usual|calculi)\b|emerges? as (?:the|a|an)\b|continuum limit of\b|"
     r"two sides of (?:the )?same coin|one and the same\b|equivalent (?:formulations?|descriptions?|pictures?|theories)\b|"
     r"is the same (?:thing|object|entity|system|agent|child|person) (?:as|over|across)\b|identical (?:copies|agents|children|units|starts?)\b|"
-    r"confirms? (?:the )?(?:standard|known|classical|established)\b|(?:is|are) (?:trivial|redundant) (?:given|because|since)\b)",
+    r"confirms? (?:the )?(?:standard|known|classical|established)\b|(?:is|are) (?:trivial|redundant) (?:given|because|since)\b|"
+    # v3, the agent variant: an abstraction or one of our own tools given intentions (the market decided)
+    r"\b(?:rigor|discipline|the gate|the kernel|the framework|the method|the model|the matrix|the procedure|the rules?|"
+    r"the lint|the check|the auditor|the calculus|the alphabet|nature|reality|the universe)(?:'s own \w+)? "
+    r"(?:demands|wants|knows|believes|insists|pretends|cares|hopes|intends|prefers)\b|refuses to pretend\b)",
     re.I)
 EXTS = (".md", ".tex", ".txt", ".py", ".lean", ".c", ".h", ".ino", ".cpp")
 PLANTS = [
@@ -53,6 +57,10 @@ PLANTS = [
     "The state picture and the path picture are two sides of the same coin.",
     "Both children start as identical copies.",
     "The agreement confirms the standard result.",
+    # v3 plants: the agent variant
+    "Rigor demands that every claim be sealed.",
+    "The gate knows which carriers are closed.",
+    "The diary's own rigor demands two honesties.",
 ]
 CLEAN = [  # correct statements of agreement and difference: flagging any of these is the mirror error
     "The outputs agree on every closure checked; the primitives differ.",
@@ -63,6 +71,9 @@ CLEAN = [  # correct statements of agreement and difference: flagging any of the
     "At n = 2 the tables agree with the classical signature.",
     "Schrödinger's order takes a state as primary; the path integral takes relations between boundaries.",
     "Their outputs part at the first shared boundary.",
+    "The gate refuses a carrier that is not closed over V.",
+    "Running the rule gives latch 21.",
+    "It does not make the matrix prefer the relational model.",
 ]
 
 
