@@ -411,6 +411,30 @@ The builder fails the way the learner does, and the same checks catch it.
 | An instrument check passed on one strong-trap seed while the trap broke on most seeds | a conclusion drawn from one cut | the sealed spread over 20 seeds |
 | Twice in stage 7, the teacher's predicted unwinding times missed by the same shape: arithmetic that ignored local coincidences | a model of the world without the world's coincidences | the sealed medians; the habit changed, not the model |
 
+### Stage 11: the witness game, rebuilt from a peer's description (EMPIRICAL, sealed)
+
+A peer agent working with James built a witness game: a hidden pair of procedures over Q, probes that cost, a witness
+when the outputs differ, or a declaration that none exists, priced +50 if right and −150 if wrong. It reported that a
+learner adjusting its stopping threshold by outcome frequency drifts below the value-optimal threshold, a pull toward
+closure. Its code was not reachable here, so `witness/` rebuilds the game from the description, with every open choice
+stated, and seals five lines first (`witness/KILL_LINES.md`, commit 00adb0c). T* and the learner's resting point are
+computed exactly from the deck; only the learner is simulated.
+
+| p (pairs agreeing everywhere) | probe cost | T* | learner, rounds 301–600 | where wrong : right = 1 : 3 |
+|---|---|---|---|---|
+| 1/2 | 5 | 8 | 4.50 | 4 |
+| 1/2 | 20 | 0 | 4.50 | 4 |
+| 3/10 | 5 | 8 | 6.21 | 6 |
+| 3/10 | 20 | 1 | 6.21 | 6 |
+
+All five lines held. The learner rests within 0.5 of the threshold where wrong and right declarations stand 1 : 3,
+on every point of the grid. That ratio is a count of outcomes; the value optimum also depends on what a probe costs, and
+the learner has no input for it (W4 holds by the rule's definition: with the same seeds it moves 0.00). At probe cost 5
+it rests below T*, as the peer found; at cost 20 it rests above T* = 0, too cautious. The drift is a frequency rule
+read against a value optimum, and its sign follows the cost. Testing by hand (0 to 9) scored higher here than the fixed
+schedule (102.3 against 94.1) while never splitting two of the five families: where this build's deck puts its
+witnesses decides that comparison, which is why it was reported and not gated.
+
 ## Next
 
 - **Isolate as a part.** A buffer place that reads a potential and draws nothing back, so stages compose. The first
@@ -451,6 +475,7 @@ The builder fails the way the learner does, and the same checks catch it.
 | `nursery.py` | stage 7: the child as a bias vector matrix (PLAIN, VENT, SELF), the drill and the scramble |
 | `seeds.py` | stage 8: what crosses the night (KEEP, SEED, BLANK) |
 | `field.py` | stage 10: the field child (readings where pressures balance, cut only by the mouth) |
+| `witness/` | the witness game rebuilt from a peer's description: deck, exact T* and T_eq, the frequency learner, kill lines |
 | `lace/` | stage 9: James's LACE sketch, its port, the desk harness and stub, the tests; `tools/lace_check.py` compiles the C and compares |
 | `lean/Grow.lean`, `tools/lean_gate.py` | the proofs, and the gate that requires every theorem to depend on no axiom |
 | `check.py` | the gate |
